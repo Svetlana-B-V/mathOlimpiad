@@ -4,730 +4,888 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Международная университетская математическая олимпиада · 6 класс</title>
-  <!-- Tailwind CSS для адаптивной вёрстки -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Шрифт Inter с надёжными системными фолбэками -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-paper: #faf8f4;
-      --ink: #1e293b;
-      --ink-muted: #475569;
-      --harvard: #a51c30;
-      --berkeley: #003262;
-      --princeton: #e77500;
-      --emerald: #0f766e;
-      --gold: #d97706;
+      --bg-deep: #0b1120;
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --border-glass: rgba(148, 163, 184, 0.18);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-paper);
-      color: var(--ink);
-      background-image: radial-gradient(#d6d3cb 0.85px, transparent 0.85px);
-      background-size: 22px 22px;
+      background-color: var(--bg-deep);
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.10), transparent 40%),
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      background-attachment: fixed;
       margin: 0;
       min-height: 100vh;
     }
 
-    /* Мягкие карточки в стиле математической тетради */
-    .olymp-card {
-      background: #ffffff;
-      border: 1px solid #e5e1d8;
+    /* Глассморфизм-карточки */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.84));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 1.25rem;
-      box-shadow: 0 6px 24px -8px rgba(30, 41, 59, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .olymp-card:hover {
-      box-shadow: 0 12px 30px -10px rgba(30, 41, 59, 0.13);
+    .glass-card:hover {
+      border-color: rgba(148, 163, 184, 0.34);
     }
 
-    .lab-box {
-      background: linear-gradient(180deg, #fbfaf7 0%, #f5f2ea 100%);
-      border: 1px dashed #cfc9bc;
+    .glass-card.solved-card {
+      border-color: rgba(16, 185, 129, 0.58) !important;
+      box-shadow: 0 0 28px -6px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(16, 185, 129, 0.25);
+    }
+
+    .lab-panel {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
       border-radius: 1rem;
     }
 
-    /* Свечение фонарей в задаче 1 */
-    .lantern-glow {
-      filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.85));
+    .tab-pill {
+      transition: all 0.2s ease;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
     }
-
-    /* Анимация встряски для неверного ответа или конфликта карточек */
-    @keyframes gentleShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-5px); }
-      40% { transform: translateX(5px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
+    .tab-pill:hover {
+      background: rgba(51, 65, 85, 0.8);
+      color: #ffffff;
     }
-
-    .shake-anim {
-      animation: gentleShake 0.35s ease;
+    .tab-pill.active-tab {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.92); opacity: 0; }
+      0% { transform: scale(0.95); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
+    .pop-in { animation: popIn 0.28s ease forwards; }
 
-    .pop-in {
-      animation: popIn 0.25s ease forwards;
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
     }
+    .shake-anim { animation: shakeX 0.32s ease; }
 
-    /* Электронные часы в задаче 6 */
-    .digital-clock {
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.08em;
-    }
-
-    /* Интерактивные линии разреза шоколадки */
-    .choc-cut-line {
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-
-    .choc-cut-line:hover .cut-visual {
-      stroke: #fbbf24;
-      stroke-width: 4;
-      opacity: 1;
-    }
-
-    /* Стили ползунков */
-    input[type="range"] {
-      accent-color: #0f766e;
-    }
-
-    /* Убираем стрелки у number input */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
 
-    .tab-btn {
-      transition: all 0.2s ease;
+    input[type="range"] {
+      accent-color: #38bdf8;
     }
 
-    .tab-btn.active {
-      background-color: #1e293b;
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.2);
-    }
-
-    .tab-btn.active-gold {
-      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
+    /* Плавный перенос отрезков в задаче 17 */
+    .shift-seg {
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+<body class="antialiased selection:bg-sky-400/30 selection:text-sky-100">
 
-  <!-- ===================================================================== -->
-  <!-- ШАПКА ПРИЛОЖЕНИЯ: ЛОГОТИП, ПРОГРЕСС-БАР, ТАЙМЕР И НАВИГАЦИЯ           -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-[#faf8f4]/95 backdrop-blur-md border-b border-[#e5e1d8] shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+  <!-- =================================================================== -->
+  <!-- ШАПКА И ПАНЕЛЬ УПРАВЛЕНИЯ                                           -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#0b1120]/85 backdrop-blur-xl border-b border-slate-700/50 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 space-y-3">
+      <!-- Верхняя строка: логотип, прогресс, баллы, таймер -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Название и эмблема -->
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#a51c30] via-[#003262] to-[#0f766e] flex items-center justify-center shadow-md shrink-0">
-            <svg class="w-6 h-6 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 shrink-0">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke-linejoin="round"/>
             </svg>
           </div>
           <div>
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">
-              Международная университетская олимпиада
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+              Международная университетская математическая олимпиада · 6 класс
             </h1>
-            <p class="text-xs sm:text-sm text-slate-600 font-medium">
-              Математика · 6 класс · По мотивам HMMT, BmMT, PUMaC, SMT, CMIMC, Caltech, MMATHS, CEMC
+            <p class="text-xs text-slate-400 font-medium">
+              По мотивам 8 мировых турниров: HMMT · BmMT · PUMaC · SMT · CMIMC · Caltech · MMATHS · CEMC
             </p>
           </div>
         </div>
 
-        <!-- Прогресс и таймер -->
-        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-          <!-- Прогресс-бар -->
-          <div class="flex items-center gap-2.5 bg-white border border-[#e5e1d8] rounded-xl px-3.5 py-2 shadow-xs">
-            <div class="text-xs font-semibold text-slate-600 whitespace-nowrap">
-              Решено: <span id="solved-count" class="text-emerald-700 font-extrabold text-sm">0</span> / 12
+        <!-- Статистика и таймер -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Общий прогресс -->
+          <div class="flex items-center gap-2.5 bg-slate-900/80 border border-slate-700/70 rounded-xl px-3 py-1.5">
+            <div class="text-xs font-semibold text-slate-300 whitespace-nowrap">
+              Решено: <span id="solved-count" class="text-emerald-400 font-extrabold text-sm">0</span> / 18
             </div>
-            <div class="w-24 sm:w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
-              <div id="progress-bar" class="h-full bg-gradient-to-r from-[#0f766e] to-[#d97706] rounded-full transition-all duration-500" style="width: 0%"></div>
+            <div class="w-20 sm:w-24 h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-400 rounded-full transition-all duration-500" style="width:0%"></div>
             </div>
           </div>
 
-          <!-- Таймер олимпиады -->
-          <div class="flex items-center gap-2 bg-white border border-[#e5e1d8] rounded-xl px-3 py-1.5 shadow-xs">
-            <svg class="w-4 h-4 text-[#a51c30]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>
-            </svg>
-            <span id="timer-display" class="font-mono font-bold text-sm text-slate-800 w-12 text-center">00:00</span>
-            <button id="timer-toggle" onclick="toggleTimer()" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          <!-- Счётчик баллов -->
+          <div class="flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/35 rounded-xl px-3 py-1.5 text-xs font-bold text-amber-300">
+            <span>🏆</span>
+            <span id="score-display">0</span> / 195 б.
+          </div>
+
+          <!-- Таймер -->
+          <div class="flex items-center gap-1.5 bg-slate-900/80 border border-slate-700/70 rounded-xl px-2.5 py-1.5">
+            <span class="text-sky-400 text-xs">⏱</span>
+            <span id="timer-display" class="font-mono font-bold text-xs sm:text-sm text-white w-12 text-center">00:00</span>
+            <button id="timer-btn" onclick="toggleTimer()" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 cursor-pointer transition">
               Пауза
             </button>
-            <button onclick="resetTimer()" title="Сбросить таймер" class="text-xs font-semibold px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 transition cursor-pointer">
+            <button onclick="resetTimer()" title="Сбросить таймер" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 cursor-pointer transition">
               ↺
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Вкладки навигации -->
-      <nav class="flex flex-wrap gap-2 mt-3 pt-2.5 border-t border-[#ece8df]" role="tablist">
-        <button id="tab-overview" onclick="switchTab('overview')" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-white border border-[#e5e1d8] text-slate-700 hover:bg-slate-50">
-          🏛️ Обзор турниров (8)
+      <!-- Мини-индикаторы прогресса по 5 блокам -->
+      <div id="block-mini-stats" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+
+      <!-- Вкладки навигации по блокам + кнопка гида -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <nav class="flex flex-wrap gap-1.5" role="tablist">
+          <button id="tab-all" onclick="setActiveBlock('all')" class="tab-pill active-tab px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+            Все задачи (18)
+          </button>
+          <button id="tab-1" onclick="setActiveBlock(1)" class="tab-pill px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+            🧭 Блок 1: Базовый (6)
+          </button>
+          <button id="tab-2" onclick="setActiveBlock(2)" class="tab-pill px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+            ★ Блок 2: Продвинутый (3)
+          </button>
+          <button id="tab-3" onclick="setActiveBlock(3)" class="tab-pill px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+            🧠 Блок 3: Логика (3)
+          </button>
+          <button id="tab-4" onclick="setActiveBlock(4)" class="tab-pill px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+            ∑ Блок 4: Алгебра (3)
+          </button>
+          <button id="tab-5" onclick="setActiveBlock(5)" class="tab-pill px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+            📐 Блок 5: Геометрия (3)
+          </button>
+        </nav>
+
+        <button onclick="toggleUniGuide()" class="px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/60 text-xs font-bold text-sky-300 cursor-pointer transition">
+          🏛️ Гид по 8 турнирам <span id="guide-arrow">▾</span>
         </button>
-        <button id="tab-block1" onclick="switchTab('block1')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-white border border-[#e5e1d8] text-slate-700 hover:bg-slate-50">
-          🧭 Блок 1: Доступный олимпиадный (1–8)
-        </button>
-        <button id="tab-block2" onclick="switchTab('block2')" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer bg-white border border-amber-300 text-amber-900 hover:bg-amber-50">
-          ★ Блок 2: Продвинутый уровень (9–12)
-        </button>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- ОСНОВНОЙ КОНТЕНТ                                                      -->
-  <!-- ===================================================================== -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <!-- =================================================================== -->
+  <!-- ОСНОВНОЙ КОНТЕНТ                                                    -->
+  <!-- =================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- ВКЛАДКА 1: ОБЗОР УНИВЕРСИТЕТСКИХ ТУРНИРОВ -->
-    <section id="section-overview" class="space-y-6">
-      <div class="olymp-card p-6 sm:p-8 bg-gradient-to-br from-white via-[#fffdf9] to-[#f8f4eb]">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="max-w-3xl">
-            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#a51c30]/10 text-[#a51c30] mb-3">
-              Аналитика мировых олимпиад
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
-              Как устроены математические турниры ведущих университетов?
-            </h2>
-            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Олимпиады при Гарварде, MIT, Беркли, Принстоне, Стэнфорде и других университетах ценят не зубрежку формул, а <strong>умение видеть красивые идеи</strong>: симметрию, инварианты, наглядную геометрию и логику. Мы адаптировали лучшие идеи этих турниров специально для 6 класса.
-            </p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2.5 shrink-0">
-            <button onclick="switchTab('block1')" class="px-5 py-3 rounded-xl bg-[#003262] hover:bg-[#002244] text-white font-bold text-sm shadow-md transition cursor-pointer">
-              Начать Блок 1 →
-            </button>
-            <button onclick="switchTab('block2')" class="px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow-md transition cursor-pointer">
-              К задачам ★ →
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Карточки 8 университетов -->
-      <div id="universities-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
-
-      <!-- Памятка участника -->
-      <div class="olymp-card p-5 sm:p-6 bg-[#003262] text-white">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl shrink-0">🧪</div>
-          <div>
-            <h3 class="font-bold text-lg mb-1">Как работать с этой олимпиадой?</h3>
-            <p class="text-sm text-slate-200 leading-relaxed">
-              В каждой задаче есть <strong>интерактивная лаборатория</strong> — нажимай на фонари, складывай треугольники, прокладывай пути по графу и ломай шоколадку, чтобы нащупать закономерность. Если задача кажется трудной, нажми «Маленькая подсказка». Полные разборы решений находятся в отдельном документе для учителя/родителя.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ВКЛАДКА 2: БЛОК 1 (ЗАДАЧИ 1–8) -->
-    <section id="section-block1" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#e5e1d8]">
+    <!-- Сворачиваемый Гид по 8 университетским турнирам -->
+    <section id="uni-guide-section" class="glass-card p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Блок 1: Доступный олимпиадный уровень</h2>
-          <p class="text-sm text-slate-600">8 задач на логику, наглядную геометрию, делимость, графы и закономерности.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Гид по 8 ведущим университетским турнирам</h2>
+          <p class="text-xs text-slate-400">Нажми на любой университет, чтобы отфильтровать задачи в его стиле (повторный клик снимает фильтр).</p>
         </div>
-        <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold self-start">
-          Задачи №1 — №8
-        </span>
+        <button id="clear-uni-filter" onclick="setUniFilter(null)" class="hidden text-xs font-bold px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/30 hover:bg-rose-500/30 cursor-pointer">
+          ✕ Сбросить фильтр по турниру
+        </button>
       </div>
-      <div id="block1-container" class="space-y-6"></div>
+      <div id="uni-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
     </section>
 
-    <!-- ВКЛАДКА 3: БЛОК 2 (ЗАДАЧИ 9–12, ПРОДВИНУТЫЙ) -->
-    <section id="section-block2" class="hidden space-y-6">
-      <div class="olymp-card p-5 sm:p-6 bg-gradient-to-r from-amber-50 via-white to-amber-50/70 border-amber-300">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-1 rounded-full mb-2">
-              ★ Повышенная сложность
-            </span>
-            <h2 class="text-2xl font-extrabold text-slate-900">Блок 2: Продвинутый уровень</h2>
-            <p class="text-sm text-slate-600 mt-1">
-              4 легендарные идеи олимпиадной математики: пространственное воображение, инварианты, принцип Дирихле и стратегия Guts Round.
-            </p>
-          </div>
-          <span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold self-start">
-            Задачи №9 — №12 ★
-          </span>
-        </div>
-      </div>
-      <div id="block2-container" class="space-y-6"></div>
-    </section>
+    <!-- Активный фильтр-баннер -->
+    <div id="active-filter-banner" class="hidden glass-card px-4 py-3 flex items-center justify-between gap-3 border-sky-400/40">
+      <span id="active-filter-text" class="text-xs sm:text-sm font-bold text-sky-200"></span>
+      <button onclick="setUniFilter(null)" class="text-xs font-bold px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white cursor-pointer">Показать все</button>
+    </div>
+
+    <!-- Контейнер всех задач -->
+    <section id="problems-container" class="space-y-6"></section>
 
   </main>
 
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 border-t border-[#e5e1d8] mt-8">
-    Международная университетская математическая олимпиада для 6 класса · Создано для увлечённых исследователей математики
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 border-t border-slate-800/80 mt-10">
+    Международная университетская математическая олимпиада · 6 класс · 18 задач, 5 тематических блоков, интерактивные лаборатории и пошаговые разборы
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- ЛОГИКА ПРИЛОЖЕНИЯ И ВСЕХ 12 ИНТЕРАКТИВНЫХ ВИДЖЕТОВ                    -->
-  <!-- ===================================================================== -->
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT: ДАННЫЕ, ЛОГИКА ОБРАТНОЙ СВЯЗИ И 18 ИНТЕРАКТИВОВ         -->
+  <!-- =================================================================== -->
   <script>
     // =========================================================================
-    // 1. ДАННЫЕ: 8 УНИВЕРСИТЕТСКИХ ТУРНИРОВ И 12 ЗАДАЧ
+    // 1. КОНФИГУРАЦИЯ БЛОКОВ И 8 УНИВЕРСИТЕТСКИХ ТУРНИРОВ
     // =========================================================================
+    const BLOCKS = {
+      1: { name: 'Блок 1: Базовый', short: 'Базовый', color: '#38bdf8', badge: 'bg-sky-500/20 text-sky-300 border-sky-400/40', total: 6 },
+      2: { name: 'Блок 2: Продвинутый ★', short: 'Продвинутый ★', color: '#f59e0b', badge: 'bg-amber-500/20 text-amber-300 border-amber-400/40', total: 3 },
+      3: { name: 'Блок 3: Логика и стратегии', short: 'Логика', color: '#c084fc', badge: 'bg-purple-500/20 text-purple-300 border-purple-400/40', total: 3 },
+      4: { name: 'Блок 4: Алгебра и числа', short: 'Алгебра', color: '#34d399', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40', total: 3 },
+      5: { name: 'Блок 5: Наглядная геометрия', short: 'Геометрия', color: '#fb7185', badge: 'bg-rose-500/20 text-rose-300 border-rose-400/40', total: 3 }
+    };
+
     const UNIVERSITIES = [
-      {
-        code: 'HMMT',
-        name: 'Harvard-MIT Mathematics Tournament',
-        place: 'Гарвард и MIT · США',
-        color: '#a51c30',
-        format: 'Индивидуальные раунды, Team Round и скоростной Guts Round',
-        teaches: 'Чётность, инварианты, комбинаторные игры и нестандартные ходы.',
-        tasks: [1, 9, 12]
-      },
-      {
-        code: 'BmMT',
-        name: 'Berkeley mini Math Tournament',
-        place: 'Университет Беркли · США',
-        color: '#003262',
-        format: 'Специальный формат для учеников средней школы (5–8 классы)',
-        teaches: 'Наглядную геометрию без сложных формул, разрезания и пространственные задачи.',
-        tasks: [2, 9]
-      },
-      {
-        code: 'PUMaC',
-        name: 'Princeton University Math Competition',
-        place: 'Принстонский университет · США',
-        color: '#e77500',
-        format: 'Тематические блоки: алгебра, комбинаторика, геометрия, теория чисел',
-        teaches: 'Уравнения через образы и весы, поиск скрытых инвариантов в движении.',
-        tasks: [3, 10]
-      },
-      {
-        code: 'SMT',
-        name: 'Stanford Math Tournament',
-        place: 'Стэнфордский университет · США',
-        color: '#8c1515',
-        format: 'Командная работа, прикладная математика и олимпиадная арифметика',
-        teaches: 'Признаки делимости, оценку и принцип Дирихле («ящики и кролики»).',
-        tasks: [4, 11]
-      },
-      {
-        code: 'CMIMC',
-        name: 'Carnegie Mellon Informatics & Math',
-        place: 'Университет Карнеги — Меллон · США',
-        color: '#b91c1c',
-        format: 'Сочетание классической математики, алгоритмов и графов',
-        teaches: 'Подсчёт маршрутов в графах, алгоритмическое мышление и перебор.',
-        tasks: [5, 10, 11]
-      },
-      {
-        code: 'Caltech',
-        name: 'Caltech Math Meet',
-        place: 'Калифорнийский технологический институт · США',
-        color: '#d97706',
-        format: 'Короткие, но очень изобретательные задачи с изюминкой',
-        teaches: 'Симметрию, палиндромы, аккуратный учёт всех ограничений.',
-        tasks: [6]
-      },
-      {
-        code: 'MMATHS',
-        name: 'Yale MMATHS',
-        place: 'Йельский университет · США',
-        color: '#0f4d92',
-        format: 'Индивидуальный тур, командная эстафета и логический микс',
-        teaches: 'Чистую логику, проверку гипотез и метод рассуждения от противного.',
-        tasks: [7]
-      },
-      {
-        code: 'CEMC',
-        name: 'CEMC Gauss Contest',
-        place: 'Университет Ватерлоо · Канада',
-        color: '#0f766e',
-        format: 'Международный конкурс для 6–8 классов с плавным ростом сложности',
-        teaches: 'Поиск закономерностей в таблицах, последовательностях и циклах.',
-        tasks: [8]
-      }
+      { code: 'HMMT', name: 'Гарвард и MIT', desc: 'Комбинаторика, НОК, пространственные инварианты.', accent: '#f43f5e' },
+      { code: 'BmMT', name: 'Беркли (Средняя школа)', desc: 'Графы, взвешивания и наглядная геометрия.', accent: '#38bdf8' },
+      { code: 'PUMaC', name: 'Принстон', desc: '3D-пространство, рыцари и лжецы.', accent: '#f59e0b' },
+      { code: 'SMT', name: 'Стэнфорд', desc: 'Углы, выигрышные игровые стратегии.', accent: '#ef4444' },
+      { code: 'CMIMC', name: 'Карнеги — Меллон', desc: 'Теория чисел и алгоритмические процессы.', accent: '#a855f7' },
+      { code: 'Caltech', name: 'Калтех', desc: 'Полные графы и магические квадраты.', accent: '#fb923c' },
+      { code: 'MMATHS', name: 'Йель', desc: 'Принцип Дирихле и числовые ребусы.', accent: '#60a5fa' },
+      { code: 'CEMC', name: 'Ватерлоо (Gauss)', desc: 'Дроби, весы-уравнения и перенос отрезков.', accent: '#10b981' }
     ];
 
+    // =========================================================================
+    // 2. ВСЕ 18 ЗАДАЧ С ТОЧНЫМИ УСЛОВИЯМИ, ДИАГНОСТИКОЙ И РАЗБОРАМИ
+    // =========================================================================
     const PROBLEMS = [
+      // --- БЛОК 1: БАЗОВЫЙ (6 задач, по 10 баллов) ---
       {
-        id: 1,
-        block: 1,
-        title: 'Фонари Гарварда',
-        uni: 'HMMT',
-        topic: 'Логика и чётность',
-        color: '#a51c30',
-        statement: 'Вдоль аллеи стоят 5 фонарей в ряд (№1–№5), все они сейчас выключены. Нажатие на любой фонарь переключает (включает или выключает) его самого и его ближайших соседей (у крайних фонарей 1 сосед, у средних — 2 соседа). За какое наименьшее число ходов можно зажечь все 5 фонарей?',
-        answer: 2,
-        unit: 'ходов',
-        hint: 'Попробуй скомбинировать один крайний фонарь с одним из дальних, чтобы их зоны действия не перекрывались.'
+        id: 1, block: 1, points: 10, uni: 'HMMT', uniFull: 'HMMT (Гарвард и MIT)', topic: 'Комбинаторика',
+        title: 'Лестница Гарварда',
+        statement: 'Студент поднимается по лестнице из 6 ступенек. За один шаг он может шагнуть на 1 или на 2 ступеньки. Сколькими способами он может подняться на 6-ю ступеньку?',
+        answer: 13, unit: 'способов',
+        hint: 'Посчитай сначала способы для 1, 2, 3, 4 ступенек и заметь закономерность.',
+        commonErrors: {
+          6: '6 — это количество ступенек, а не способов. Перепроверь разные комбинации шагов +1 и +2!',
+          12: 'Очень близко! Перепроверь комбинации шагов +1 и +2 — возможно, один маршрут потерялся.'
+        },
+        idea: 'Рекуррентное соотношение (числа Фибоначчи)',
+        steps: [
+          'На 1-ю ступеньку есть 1 способ (шаг 1), на 2-ю — 2 способа (1+1 или сразу 2).',
+          'На любую ступеньку N можно попасть либо с (N−1), либо с (N−2), значит число способов складывается.',
+          'Считаем последовательно: 1, 2, 3, 5, 8, 13. На 6-ю ступеньку ведёт 13 способов.'
+        ],
+        uniNote: 'На HMMT обожают задачи, где вместо громоздкого перебора работает красивая рекуррентная формула.'
       },
       {
-        id: 2,
-        block: 1,
-        title: 'Сад Беркли',
-        uni: 'BmMT',
-        topic: 'Наглядная геометрия',
-        color: '#003262',
-        statement: 'На квадратной сетке 5×5 (площадь каждой клетки 1 см²) нарисован повёрнутый квадрат. Его вершины лежат на сторонах большого квадрата и делят каждую сторону на отрезки 2 см и 3 см — координаты вершин: (2,0), (5,2), (3,5), (0,3). Найдите площадь этого повёрнутого квадрата (в см²).',
-        answer: 13,
-        unit: 'см²',
-        hint: 'Вычти из площади большого квадрата 5×5 площади четырёх одинаковых треугольников по углам.'
+        id: 2, block: 1, points: 10, uni: 'BmMT', uniFull: 'BmMT (Беркли)', topic: 'Графы',
+        title: 'Мосты кампуса Беркли',
+        statement: 'На карте 5 корпусов (A, B, C, D, E), соединённых дорожками с указанным временем (в минутах): A–B (3), A–C (7), B–C (2), B–D (6), C–D (3), C–E (8), D–E (2). За какое минимальное время можно добраться из A в E?',
+        answer: 10, unit: 'мин',
+        hint: 'Не всегда самый короткий путь по числу переходов является самым быстрым по времени.',
+        commonErrors: {
+          11: '11 мин — это путь A–B–D–E. Подсказка: через корпус C можно пройти быстрее, если зайти туда через B!',
+          12: '12 мин — это путь A–C–D–E. Попробуй добраться до C не напрямую из A, а через B!'
+        },
+        idea: 'Алгоритм поиска кратчайшего пути (Дейкстры)',
+        steps: [
+          'Из A в B добираемся за 3 минуты.',
+          'Из B в C идём за 2 минуты (итого 5 мин — это быстрее прямого пути A–C за 7 мин).',
+          'Из C в D — ещё 3 минуты (всего 8 мин), и из D в E — 2 минуты. Итого: 3 + 2 + 3 + 2 = 10 минут.'
+        ],
+        uniNote: 'В Беркли задачи на графы и маршруты — мост между олимпиадной математикой и информатикой.'
       },
       {
-        id: 3,
-        block: 1,
-        title: 'Весы Принстона',
-        uni: 'PUMaC',
-        topic: 'Алгебра и логика',
-        color: '#e77500',
-        statement: 'В лаборатории есть Кубы, Шары и Пирамиды. На первых весах 2 Куба + 1 Шар уравновешивают 5 Пирамид. На вторых весах 1 Куб уравновешивает 1 Шар + 1 Пирамиду. Сколько Пирамид уравновесят 1 Куб?',
-        answer: 2,
-        unit: 'пирамид(ы)',
-        hint: 'Попробуй поставить на обе чаши первых весов по одной дополнительной Пирамиде, чтобы справа от Кубов получился Шар + Пирамида — то есть ещё один Куб!'
+        id: 3, block: 1, points: 10, uni: 'CEMC', uniFull: 'CEMC (Университет Ватерлоо)', topic: 'Дроби',
+        title: 'Печенье в столовой Ватерлоо',
+        statement: 'В коробке лежали печенья. Сначала съели половину всех печений, потом ещё 3 штуки. После этого в коробке осталась ровно треть от первоначального количества. Сколько печений было сначала?',
+        answer: 18, unit: 'печений',
+        hint: 'Какая дробь от всех печений приходится на эти 3 штуки?',
+        commonErrors: {
+          9: 'Если было 9, половину ровно не съесть, да и остаток не будет равен 1/3. Проверь ползунок в лаборатории!',
+          12: 'Если было 12, после половины останется 6, минус 3 = 3, а 3 — это 1/4 от 12, а не 1/3!'
+        },
+        idea: 'Нахождение целого по его части',
+        steps: [
+          'После того как съели половину (1/2), в коробке осталась 1/2 всех печений.',
+          'Из этой половины убрали 3 печенья и получили 1/3. Разница равна 1/2 − 1/3 = 3/6 − 2/6 = 1/6.',
+          'Значит 1/6 всех печений — это 3 штуки, а всего их было 3 × 6 = 18 печений.'
+        ],
+        uniNote: 'Конкурс Gauss от Ватерлоо славится жизненными текстовыми задачами, которые учат чувствовать дроби.'
       },
       {
-        id: 4,
-        block: 1,
-        title: 'Цифровой замок Стэнфорда',
-        uni: 'SMT',
-        topic: 'Делимость',
-        color: '#8c1515',
-        statement: 'Четырёхзначный код от библиотеки имеет вид 3A5B (где A и B — цифры). Известно, что это число делится на 45 и является наибольшим возможным среди всех таких чисел. Какое это число?',
-        answer: 3555,
-        unit: '',
-        hint: 'Число делится на 45 тогда и только тогда, когда оно одновременно делится на 5 (оканчивается на 0 или 5) и на 9 (сумма цифр делится на 9).'
+        id: 4, block: 1, points: 10, uni: 'SMT', uniFull: 'SMT (Стэнфорд)', topic: 'Время и углы',
+        title: 'Часы Стэнфорда',
+        statement: 'Какой меньший угол (в градусах) образуют часовая и минутная стрелки часов ровно в 4:00?',
+        answer: 120, unit: '°',
+        hint: 'Полный круг — 360°, а на циферблате 12 одинаковых часовых делений.',
+        commonErrors: {
+          240: '240° — это больший угол между стрелками, а в задаче спрашивают про меньший!'
+        },
+        idea: 'Угловые меры на окружности',
+        steps: [
+          'Полный круг — 360°. Одно часовое деление составляет 360° : 12 = 30°.',
+          'Ровно в 4:00 минутная стрелка на 12, а часовая на 4 — между ними 4 деления.',
+          'Умножаем: 4 × 30° = 120°.'
+        ],
+        uniNote: 'На SMT любят наглядные геометрические задачи на циферблат, развивающие интуицию углов.'
       },
       {
-        id: 5,
-        block: 1,
-        title: 'Мосты Карнеги — Меллона',
-        uni: 'CMIMC',
-        topic: 'Графы и пути',
-        color: '#b91c1c',
-        statement: 'В кампусе 4 корпуса: A, B, C, D. Дорожки с односторонним движением: от A к B ведут 2 дорожки, от A к C — 1, от B к C — 1, от B к D — 2, от C к D — 3. Сколькими различными способами можно добраться из A в D?',
-        answer: 13,
-        unit: 'способов',
-        hint: 'Посчитай отдельно пути вида A→B→D, A→C→D и A→B→C→D, а затем сложи результаты.'
+        id: 5, block: 1, points: 10, uni: 'MMATHS', uniFull: 'MMATHS (Йель)', topic: 'Принцип Дирихле',
+        title: 'Носки в Йеле',
+        statement: 'В тёмном ящике лежат 10 синих, 8 жёлтых и 6 белых носков. Какое наименьшее количество носков нужно вытащить наугад, чтобы среди них гарантированно оказалась хотя бы одна пара одного цвета?',
+        answer: 4, unit: 'носка',
+        hint: 'Представь, что тебе максимально не везёт — сколько разных носков можно вытащить без единой пары?',
+        commonErrors: {
+          3: 'Подумай, что будет, если все 3 вытянутых носка окажутся разных цветов (синий, жёлтый и белый)!'
+        },
+        idea: 'Принцип Дирихле (оценка худшего случая)',
+        steps: [
+          'В ящике всего 3 разных цвета носков.',
+          'В самом неудачном случае первые 3 носка окажутся синим, жёлтым и белым — пары ещё нет.',
+          '4-й носок обязательно совпадёт по цвету с одним из уже вытянутых. Ответ: 4.'
+        ],
+        uniNote: 'В Йеле ценят умение рассуждать о «наихудшем сценарии» — это основа принципа Дирихле.'
       },
       {
-        id: 6,
-        block: 1,
-        title: 'Зеркальные часы Калтеха',
-        uni: 'Caltech',
-        topic: 'Симметрия и время',
-        color: '#d97706',
-        statement: 'На электронных 24-часовых часах (от 00:00 до 23:59) время иногда является палиндромом — читается одинаково слева направо и справа налево (например, 05:50 или 21:12). Сколько всего раз за сутки на часах появляется палиндром?',
-        answer: 16,
-        unit: 'раз',
-        hint: 'Не для каждого часа существует зеркальная минута — например, для 06 часов зеркальное «60» невозможно.'
+        id: 6, block: 1, points: 10, uni: 'Caltech', uniFull: 'Caltech Math Meet', topic: 'Комбинаторика',
+        title: 'Шахматный турнир в Калтехе',
+        statement: 'В турнире участвуют 6 игроков. Каждый должен сыграть с каждым ровно по одной партии. Сколько всего партий будет сыграно?',
+        answer: 15, unit: 'партий',
+        hint: 'Сколько партий сыграет каждый игрок, и почему нельзя просто умножить 6 на 5?',
+        commonErrors: {
+          30: 'Ты посчитал каждую партию дважды (А с Б и Б с А). Не забудь разделить пополам!'
+        },
+        idea: 'Подсчёт рёбер полного графа (число рукопожатий)',
+        steps: [
+          'Каждый из 6 игроков должен сыграть с 5 соперниками: 6 × 5 = 30.',
+          'Так как каждая партия учтена дважды (для обоих её участников), делим результат на 2.',
+          '30 : 2 = 15 партий.'
+        ],
+        uniNote: 'В Калтехе задача о рукопожатиях считается классическим трамплином к комбинаторике.'
+      },
+
+      // --- БЛОК 2: ПРОДВИНУТЫЙ ★ (3 задачи, по 15 баллов) ---
+      {
+        id: 7, block: 2, points: 15, uni: 'PUMaC', uniFull: 'PUMaC (Принстон)', topic: 'Пространство ★',
+        title: 'Окрашенный куб Принстона',
+        statement: 'Куб 3×3×3 покрасили снаружи в синий цвет и распилили на 27 единичных кубиков. Сколько маленьких кубиков имеют ровно две окрашенные грани?',
+        answer: 12, unit: 'кубиков',
+        hint: 'Где на большом кубе находятся кубики, у которых наружу выходят ровно две стороны?',
+        commonErrors: {
+          8: '8 — это угловые кубики, у них покрашено по 3 грани.',
+          6: '6 — это центральные кубики граней, у них покрашена ровно 1 грань.'
+        },
+        idea: 'Классификация элементов 3D-фигуры по вершинам, рёбрам и граням',
+        steps: [
+          'Ровно 2 окрашенные грани имеют кубики, лежащие на серединах рёбер (не в углах).',
+          'У куба ровно 12 рёбер, и на каждом ребре длины 3 есть ровно один средний кубик.',
+          'Итого: 12 × 1 = 12 кубиков.'
+        ],
+        uniNote: 'Принстонский турнир активно проверяет 3D-воображение без использования сложных формул.'
       },
       {
-        id: 7,
-        block: 1,
-        title: 'Рыцари и Лжецы Йеля',
-        uni: 'MMATHS',
-        topic: 'Логика',
-        color: '#0f4d92',
-        statement: 'За столом сидят 4 студента: Аня, Боря, Вика и Глеб. Каждый либо Рыцарь (всегда говорит правду), либо Лжец (всегда врёт).\n• Аня: «Среди нас ровно один Лжец».\n• Боря: «Среди нас ровно два Лжеца».\n• Вика: «Боря и Глеб — оба Лжецы».\n• Глеб: «Аня — Рыцарь».\nСколько Лжецов за столом?',
-        answer: 3,
-        unit: 'лжеца(ов)',
-        hint: 'Посмотри на слова Ани и Бори — они не могут быть оба правы. Проверь варианты: 1, 2 или 3 лжеца.'
+        id: 8, block: 2, points: 15, uni: 'CMIMC', uniFull: 'CMIMC (Карнеги — Меллон)', topic: 'Теория чисел ★',
+        title: 'Лампочки Карнеги — Меллон',
+        statement: 'В ряд висят 16 выключенных лампочек (номера 1..16). Проходят 16 роботов: 1-й переключает каждую лампочку, 2-й — каждую вторую, 3-й — каждую третью и т.д. до 16-го. Сколько лампочек будут гореть в конце?',
+        answer: 4, unit: 'лампочки',
+        hint: 'Сколько раз переключат лампочку с номером N? Столько, сколько у числа N делителей!',
+        commonErrors: {
+          8: 'Кажется, что должна гореть половина, но проверь в симуляторе — какие именно номера остаются включёнными!'
+        },
+        idea: 'Чётность количества делителей и точные квадраты',
+        steps: [
+          'Лампочка останется включённой, если её переключили нечётное число раз.',
+          'Число переключений равно числу делителей её номера. Обычно делители идут парами (d и N/d), поэтому их чётное число.',
+          'Нечётное число делителей имеют только точные квадраты: 1, 4, 9, 16. Всего 4 лампочки.'
+        ],
+        uniNote: 'CMIMC соединяет теорию чисел с алгоритмами — эта задача показывает силу анализа делителей.'
       },
       {
-        id: 8,
-        block: 1,
-        title: 'Числовая змейка Ватерлоо',
-        uni: 'CEMC Gauss',
-        topic: 'Закономерности',
-        color: '#0f766e',
-        statement: 'Робот вписывает числа 1, 2, 3, 4, ... в таблицу из 4 столбцов «змейкой»: 1-я строка слева направо (1, 2, 3, 4), 2-я справа налево (8, 7, 6, 5), 3-я слева направо (9, 10, 11, 12) и т.д. В каком столбце (1, 2, 3 или 4, считая слева направо) окажется число 100?',
-        answer: 4,
-        unit: 'столбец',
-        hint: 'В какой по счёту строке окажется число 100 (чётной или нечётной)?'
+        id: 9, block: 2, points: 15, uni: 'HMMT', uniFull: 'HMMT (Гарвард и MIT)', topic: 'НОК ★',
+        title: 'Встреча на круговой дорожке',
+        statement: 'Два бегуна стартовали одновременно из одной точки круговой дорожки в одном направлении. Первый пробегает круг за 4 минуты, второй — за 6 минут. Через сколько минут они впервые снова окажутся вместе в точке старта?',
+        answer: 12, unit: 'мин',
+        hint: 'В какие минуты первый бегун проходит точку старта (4, 8, 12...)? А второй (6, 12...)?',
+        commonErrors: {
+          24: '24 минуты — это общий кратный момент, но не первый! Ищи наименьшее общее кратное.'
+        },
+        idea: 'Наименьшее общее кратное в периодических процессах',
+        steps: [
+          'Первый бегун оказывается на старте в минуты, кратные 4: 4, 8, 12, 16...',
+          'Второй бегун — в минуты, кратные 6: 6, 12, 18...',
+          'Первое совпадение — это НОК(4, 6) = 12 минут.'
+        ],
+        uniNote: 'В HMMT задачи на периодичность и синхронизацию циклов встречаются на всех уровнях.'
+      },
+
+      // --- БЛОК 3: ЛОГИКА И СТРАТЕГИИ (3 задачи, по 10 баллов) ---
+      {
+        id: 10, block: 3, points: 10, uni: 'PUMaC', uniFull: 'PUMaC (Принстон)', topic: 'Логика',
+        title: 'Остров рыцарей и лжецов',
+        statement: 'На острове рыцари всегда говорят правду, а лжецы всегда лгут. Трое жителей сказали:\n• Аня: «Среди нас ровно один рыцарь».\n• Боря: «Аня лжёт».\n• Витя: «Мы с Борей одного типа».\nСколько рыцарей среди этих троих?',
+        answer: 2, unit: 'рыцаря',
+        hint: 'Предположи сначала, что Аня — рыцарь, и проверь слова Вити. Потом проверь вариант, где Аня — лжец.',
+        commonErrors: {
+          1: 'Если рыцарь 1, то Аня сказала правду, значит Боря и Витя — оба лжецы. Но тогда слова Вити «мы одного типа» окажутся правдой — противоречие!'
+        },
+        idea: 'Разбор случаев и доказательство от противного',
+        steps: [
+          'Если Аня рыцарь, то рыцарь ровно 1, значит Боря и Витя — лжецы. Но тогда лжец Витя сказал правду («мы с Борей одного типа») — противоречие.',
+          'Значит Аня — лжец. Тогда фраза Бори «Аня лжёт» — правда, следовательно Боря — рыцарь.',
+          'Если бы Витя был лжецом, рыцарь был бы ровно 1 (Боря), и слова Ани стали бы правдой — снова противоречие. Значит Витя тоже рыцарь. Итого: 2 рыцаря.'
+        ],
+        uniNote: 'Задачи на рыцарей и лжецов развивают строгую логическую проверку гипотез, важную для PUMaC.'
       },
       {
-        id: 9,
-        block: 2,
-        title: 'Тайна раскраски куба',
-        uni: 'HMMT / BmMT ★',
-        topic: 'Пространственное мышление',
-        color: '#d97706',
-        statement: 'Деревянный куб 4×4×4 покрасили снаружи синей краской, а затем распилили на 64 маленьких кубика 1×1×1. Сколько маленьких кубиков имеют ровно 2 покрашенные грани?',
-        answer: 24,
-        unit: 'кубиков',
-        hint: 'Кубики с ровно двумя окрашенными гранями находятся на рёбрах большого куба, но не в его вершинах. Сколько рёбер у куба?'
+        id: 11, block: 3, points: 10, uni: 'BmMT', uniFull: 'BmMT (Беркли)', topic: 'Логика',
+        title: 'Фальшивая монета на весах',
+        statement: 'Из 9 внешне одинаковых монет одна фальшивая — она легче остальных. Какое наименьшее число взвешиваний на чашечных весах без гирь нужно, чтобы гарантированно найти фальшивую монету?',
+        answer: 2, unit: 'взвешивания',
+        hint: 'Взвешивание даёт 3 исхода (левая легче, правая легче, равновесие). Как этим воспользоваться?',
+        commonErrors: {
+          3: 'Попробуй делить монеты не на 2 кучки, а на 3 равные части — тогда хватит меньшего числа взвешиваний!',
+          4: 'Не обязательно взвешивать по одной монете — раздели 9 монет на 3 тройки!'
+        },
+        idea: 'Троичный поиск (разделение на 3 равные части)',
+        steps: [
+          'Делим 9 монет на 3 группы по 3 монеты (A, B, C) и взвешиваем A против B.',
+          'Лёгкая чаша сразу укажет группу с фальшивкой (если равновесие — фальшивая в группе C).',
+          'Из найденной тройки взвешиваем 1 монету против 1: лёгкая — фальшивая, при равенстве фальшивая третья. Итого: 2 взвешивания.'
+        ],
+        uniNote: 'В Беркли любят информационно-теоретические задачи: одно взвешивание даёт 3 исхода, значит за 2 шага можно отличить до 3² = 9 вариантов.'
       },
       {
-        id: 10,
-        block: 2,
-        title: 'Муравьи на линейке',
-        uni: 'PUMaC / CMIMC ★',
-        topic: 'Инвариант',
-        color: '#d97706',
-        statement: 'На линейке длиной 100 см сидят 3 муравья: на отметке 20 см (ползёт вправо), на 45 см (ползёт влево) и на 70 см (ползёт влево). Скорость каждого — 1 см/с. При встрече два муравья мгновенно разворачиваются. Через сколько секунд с линейки упадут ВСЕ муравьи?',
-        answer: 80,
-        unit: 'секунд',
-        hint: 'Если муравьи не различаются, то их разворот при встрече выглядит точно так же, как если бы они просто прошли сквозь друг друга!'
+        id: 12, block: 3, points: 10, uni: 'SMT', uniFull: 'SMT (Стэнфорд)', topic: 'Логика и игры',
+        title: 'Игра в 15 камешков',
+        statement: 'На столе 15 камешков. Двое по очереди берут 1, 2 или 3 камешка. Выигрывает тот, кто заберёт последний камешек. Сколько камешков должен взять первый игрок на первом ходу, чтобы гарантированно победить?',
+        answer: 3, unit: 'камешка',
+        hint: 'С какого числа камешков (4, 8, 12...) игрок, чья очередь ходить, точно проигрывает?',
+        commonErrors: {
+          1: 'Сыграй с Умным Ботом в лаборатории и посмотри, какое число он всегда старается оставить тебе!',
+          2: 'Если взять 2, останется 13 — и бот сможет забрать 1, оставив тебе проигрышную позицию 12!'
+        },
+        idea: 'Выигрышные и проигрышные позиции (дополнение до 4)',
+        steps: [
+          'Если перед ходом соперника осталось 4 камешка, сколько бы он ни взял (1, 2 или 3), ты забираешь остаток и побеждаешь.',
+          'Точно так же выигрышно оставлять сопернику числа, кратные 4: 4, 8, 12.',
+          'Из 15 нужно сразу взять 3 камешка, чтобы оставить сопернику 12, а дальше дополнять каждый его ход до 4.'
+        ],
+        uniNote: 'Игры с симметричной и модульной стратегией — визитная карточка олимпиадного блока SMT.'
+      },
+
+      // --- БЛОК 4: АЛГЕБРА И ЧИСЛА (3 задачи, по 10 баллов) ---
+      {
+        id: 13, block: 4, points: 10, uni: 'CEMC', uniFull: 'CEMC (Ватерлоо)', topic: 'Алгебра',
+        title: 'Алгебраические весы',
+        statement: 'На левой чаше уравновешенных весов лежат 3 одинаковых кубика и гиря 4 кг. На правой чаше — 1 такой же кубик и гиря 18 кг. Сколько килограммов весит один кубик?',
+        answer: 7, unit: 'кг',
+        hint: 'Если убрать с обеих чаш одинаковый груз, равновесие не нарушится.',
+        commonErrors: {
+          14: '14 кг — это вес двух кубиков, не забудь разделить пополам!'
+        },
+        idea: 'Равносильные преобразования уравнений',
+        steps: [
+          'Запишем условие в виде уравнения: 3x + 4 = x + 18.',
+          'Уберём по одному кубику (x) с каждой чаши: 2x + 4 = 18.',
+          'Уберём по 4 кг с каждой чаши: 2x = 14, откуда x = 7 кг.'
+        ],
+        uniNote: 'В CEMC визуальные весы помогают шестиклассникам интуитивно освоить линейные уравнения.'
       },
       {
-        id: 11,
-        block: 2,
-        title: 'Карточки с суммой 21',
-        uni: 'CMIMC / SMT ★',
-        topic: 'Принцип Дирихле',
-        color: '#d97706',
-        statement: 'В мешке лежат 20 карточек с числами от 1 до 20. Какое наименьшее число карточек нужно вытащить не глядя, чтобы гарантированно среди них нашлись две карточки с суммой 21?',
-        answer: 11,
-        unit: 'карточек',
-        hint: 'Разбей числа от 1 до 20 на пары с суммой 21: (1,20), (2,19) и т.д. Сколько всего таких пар?'
+        id: 14, block: 4, points: 10, uni: 'MMATHS', uniFull: 'MMATHS (Йель)', topic: 'Алгебра',
+        title: 'Числовой ребус',
+        statement: 'В примере AB + BA = 132 буквы A и B обозначают разные цифры, причём A > B и A − B = 2. Найдите двузначное число AB.',
+        answer: 75, unit: '',
+        hint: 'Заметь, что AB + BA всегда делится на 11 и равно 11 × (A + B).',
+        commonErrors: {
+          57: '57 + 75 действительно равно 132, но обрати внимание на условие A > B!'
+        },
+        idea: 'Десятичная запись числа и система условий',
+        steps: [
+          'Раскроем запись: AB + BA = (10A + B) + (10B + A) = 11(A + B).',
+          'Так как 11(A + B) = 132, получаем A + B = 12.',
+          'Ищем две цифры с суммой 12 и разностью 2 (A > B): это 7 и 5. Число AB = 75 (75 + 57 = 132).'
+        ],
+        uniNote: 'Криптарифмы и десятичная запись — частый гость командных туров MMATHS.'
       },
       {
-        id: 12,
-        block: 2,
-        title: 'Шоколадка Guts Round',
-        uni: 'HMMT Guts ★',
-        topic: 'Игры и инварианты',
-        color: '#d97706',
-        statement: 'Алиса и Боб по очереди ломают шоколадку размером 5×6 долек. За один ход можно разломить любой один кусок по прямой линии вдоль сетки на два меньших прямоугольника. Проигрывает тот, кто не может сделать ход (когда остались только отдельные дольки 1×1). Сколько ВСЕГО разломов будет сделано до конца игры (независимо от ходов игроков)?',
-        answer: 29,
-        unit: 'разломов',
-        hint: 'Посмотри на интерактивную шоколадку 3×4: как изменяется общее количество кусков после КАЖДОГО разлома?'
+        id: 15, block: 4, points: 10, uni: 'Caltech', uniFull: 'Caltech Math Meet', topic: 'Алгебра',
+        title: 'Магический квадрат 3×3',
+        statement: 'В магическом квадрате 3×3 суммы чисел во всех строках, столбцах и диагоналях равны. В верхнем левом углу стоит 8, в центре — 5, в верхнем правом углу — 6. Какое число должно стоять в нижней средней клетке?',
+        answer: 9, unit: '',
+        hint: 'В любом магическом квадрате 3×3 «магическая сумма» ровно в 3 раза больше центрального числа.',
+        commonErrors: {
+          1: '1 стоит в верхней средней клетке, а в задаче спрашивают про нижнюю среднюю!'
+        },
+        idea: 'Свойство центрального элемента магического квадрата',
+        steps: [
+          'Магическая сумма в квадрате 3×3 всегда равна утроенному центру: 3 × 5 = 15.',
+          'Найдём верхнюю среднюю клетку из верхней строки: 15 − 8 − 6 = 1.',
+          'Из среднего столбца находим нижнюю среднюю клетку: 15 − 1 − 5 = 9.'
+        ],
+        uniNote: 'В Калтехе любят задачи, где одно изящное свойство симметрии заменяет длинную систему уравнений.'
+      },
+
+      // --- БЛОК 5: НАГЛЯДНАЯ ГЕОМЕТРИЯ (3 задачи, по 10 баллов) ---
+      {
+        id: 16, block: 5, points: 10, uni: 'BmMT', uniFull: 'BmMT (Беркли)', topic: 'Геометрия',
+        title: 'Вписанный ромб на сетке',
+        statement: 'На клетчатой бумаге (1 клетка = 1×1 см) нарисован квадрат 6×6 см. Середины его сторон соединили отрезками, получив внутренний ромб. Чему равна площадь этого внутреннего ромба (в кв. см)?',
+        answer: 18, unit: 'см²',
+        hint: 'Сравни 4 треугольника по углам квадрата с тем, что осталось внутри.',
+        commonErrors: {
+          36: '36 см² — это площадь всего большого квадрата, а ромб занимает лишь его часть!'
+        },
+        idea: 'Метод разбиения и дополнения площадей',
+        steps: [
+          'Площадь большого квадрата: 6 × 6 = 36 см².',
+          'По углам отрезаны 4 одинаковых прямоугольных треугольника с катетами 3 и 3 см. Площадь каждого: (3 × 3) : 2 = 4.5 см², всех четырёх — 18 см².',
+          'Площадь ромба: 36 − 18 = 18 см² (ровно половина квадрата).'
+        ],
+        uniNote: 'BmMT учит решать задачи на площади без сложных формул — с помощью разрезаний и складываний.'
+      },
+      {
+        id: 17, block: 5, points: 10, uni: 'CEMC', uniFull: 'CEMC (Ватерлоо)', topic: 'Геометрия',
+        title: 'Периметр Г-образной фигуры',
+        statement: 'Из прямоугольника шириной 10 см и высотой 7 см вырезали в правом верхнем углу прямоугольник 4×3 см. Чему равен периметр получившейся ступенчатой фигуры (в см)?',
+        answer: 34, unit: 'см',
+        hint: 'Попробуй мысленно выдвинуть две «внутренние» стороны выреза наружу.',
+        commonErrors: {
+          20: 'Не забудь про внутренние «ступеньки» выреза и все внешние стороны!',
+          27: 'Не забудь посчитать обе ступеньки выреза — горизонтальную 4 см и вертикальную 3 см!'
+        },
+        idea: 'Параллельный перенос отрезков',
+        steps: [
+          'Сдвинем горизонтальный отрезок выреза (4 см) вверх, а вертикальный (3 см) вправо — длина контура не изменится.',
+          'Получится полный прямоугольник размером 10×7 см.',
+          'Его периметр равен 2 × (10 + 7) = 34 см.'
+        ],
+        uniNote: 'Параллельный перенос отрезков — любимый приём задач CEMC на периметры сложных фигур.'
+      },
+      {
+        id: 18, block: 5, points: 10, uni: 'HMMT', uniFull: 'HMMT (Гарвард и MIT)', topic: 'Геометрия',
+        title: 'Развёртка игрального кубика',
+        statement: 'На стандартном кубике сумма точек на противоположных гранях равна 7. Дана Т-образная развёртка: верхняя строка из трёх граней [1] — [2] — [6], а под гранью [2] вертикально вниз идут [3], [5] и грань [?]. Какое число должно быть на грани [?]?',
+        answer: 4, unit: '',
+        hint: 'При складывании кубика противоположные грани на прямой полоске всегда лежат через одну клетку друг от друга.',
+        commonErrors: {
+          2: 'Грань 2 уже противоположна грани 5 (2 + 5 = 7), значит ? должна дополнять до 7 другую грань!'
+        },
+        idea: 'Инвариант противоположных граней на развёртке',
+        steps: [
+          'В верхней тройке через одну клетку лежат 1 и 6 (1 + 6 = 7).',
+          'В вертикальной полосе 2–3–5–? через одну клетку лежат 2 и 5 (2 + 5 = 7), а также 3 и ?.',
+          'Значит ? = 7 − 3 = 4.'
+        ],
+        uniNote: 'Пространственные развёртки — отличная тренировка перед геометрическими турами HMMT.'
       }
     ];
 
     // =========================================================================
-    // 2. СОСТОЯНИЕ ПРОГРЕССА И ТАЙМЕРА
+    // 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ, ТАЙМЕР, ПРОГРЕСС И ФИЛЬТРЫ
     // =========================================================================
-    const solvedSet = new Set();
-    let timerSeconds = 0;
-    let timerRunning = true;
-    let timerInterval = null;
+    const state = {
+      activeBlock: 'all',
+      uniFilter: null,
+      guideOpen: false,
+      solved: new Set(),       // решено самостоятельно (начислены баллы)
+      revealed: new Set(),     // открыто решение без баллов
+      attempts: {},            // id -> число неудачных попыток
+      timerSec: 0,
+      timerRunning: true,
+      timerHandle: null
+    };
 
     function startTimer() {
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (timerRunning) {
-          timerSeconds++;
-          updateTimerDisplay();
+      if (state.timerHandle) clearInterval(state.timerHandle);
+      state.timerHandle = setInterval(() => {
+        if (state.timerRunning) {
+          state.timerSec++;
+          renderTimer();
         }
       }, 1000);
     }
-
-    function updateTimerDisplay() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
+    function renderTimer() {
+      const m = String(Math.floor(state.timerSec / 60)).padStart(2, '0');
+      const s = String(state.timerSec % 60).padStart(2, '0');
       document.getElementById('timer-display').textContent = `${m}:${s}`;
     }
-
     function toggleTimer() {
-      timerRunning = !timerRunning;
-      const btn = document.getElementById('timer-toggle');
-      btn.textContent = timerRunning ? 'Пауза' : 'Продолжить';
+      state.timerRunning = !state.timerRunning;
+      document.getElementById('timer-btn').textContent = state.timerRunning ? 'Пауза' : 'Старт';
     }
-
     function resetTimer() {
-      timerSeconds = 0;
-      updateTimerDisplay();
+      state.timerSec = 0;
+      renderTimer();
     }
 
-    function updateProgress() {
-      const count = solvedSet.size;
-      document.getElementById('solved-count').textContent = count;
-      document.getElementById('progress-bar').style.width = `${(count / 12) * 100}%`;
+    function toggleUniGuide() {
+      state.guideOpen = !state.guideOpen;
+      document.getElementById('uni-guide-section').classList.toggle('hidden', !state.guideOpen);
+      document.getElementById('guide-arrow').textContent = state.guideOpen ? '▴' : '▾';
     }
 
-    // =========================================================================
-    // 3. НАВИГАЦИЯ ПО ВКЛАДКАМ
-    // =========================================================================
-    function switchTab(tabName) {
-      ['overview', 'block1', 'block2'].forEach(t => {
-        document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tabName);
-        const btn = document.getElementById(`tab-${t}`);
-        btn.classList.remove('active', 'active-gold');
-        if (t === tabName) {
-          btn.classList.add(t === 'block2' ? 'active-gold' : 'active');
-        }
+    function setActiveBlock(blk) {
+      state.activeBlock = blk;
+      ['all', 1, 2, 3, 4, 5].forEach(k => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (btn) btn.classList.toggle('active-tab', k === blk);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      applyVisibility();
     }
 
-    function jumpToTask(taskId) {
-      const prob = PROBLEMS.find(p => p.id === taskId);
-      if (!prob) return;
-      switchTab(prob.block === 1 ? 'block1' : 'block2');
-      setTimeout(() => {
-        const el = document.getElementById(`task-card-${taskId}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 120);
+    function setUniFilter(uniCode) {
+      state.uniFilter = state.uniFilter === uniCode ? null : uniCode;
+      if (state.uniFilter) state.activeBlock = 'all';
+      ['all', 1, 2, 3, 4, 5].forEach(k => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (btn) btn.classList.toggle('active-tab', k === state.activeBlock);
+      });
+      renderUniGuide();
+      applyVisibility();
+      if (state.uniFilter) {
+        const firstMatch = PROBLEMS.find(p => p.uni === state.uniFilter);
+        if (firstMatch) {
+          const el = document.getElementById(`card-${firstMatch.id}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function applyVisibility() {
+      const banner = document.getElementById('active-filter-banner');
+      const bannerText = document.getElementById('active-filter-text');
+      const clearBtn = document.getElementById('clear-uni-filter');
+
+      if (state.uniFilter) {
+        const u = UNIVERSITIES.find(x => x.code === state.uniFilter);
+        banner.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        bannerText.textContent = `Фильтр по турниру: ${u.code} (${u.name})`;
+      } else {
+        banner.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+
+      PROBLEMS.forEach(p => {
+        const card = document.getElementById(`card-${p.id}`);
+        if (!card) return;
+        const matchBlock = state.activeBlock === 'all' || p.block === state.activeBlock;
+        const matchUni = !state.uniFilter || p.uni === state.uniFilter;
+        card.classList.toggle('hidden', !(matchBlock && matchUni));
+      });
+    }
+
+    function updateStats() {
+      const totalSolved = state.solved.size;
+      let score = 0;
+      PROBLEMS.forEach(p => { if (state.solved.has(p.id)) score += p.points; });
+
+      document.getElementById('solved-count').textContent = totalSolved;
+      document.getElementById('progress-bar').style.width = `${(totalSolved / 18) * 100}%`;
+      document.getElementById('score-display').textContent = score;
+
+      // Мини-индикаторы по 5 блокам
+      const mini = document.getElementById('block-mini-stats');
+      mini.innerHTML = [1, 2, 3, 4, 5].map(b => {
+        const cfg = BLOCKS[b];
+        const done = PROBLEMS.filter(p => p.block === b && state.solved.has(p.id)).length;
+        const pct = Math.round((done / cfg.total) * 100);
+        return `
+          <button onclick="setActiveBlock(${b})" class="text-left bg-slate-900/60 hover:bg-slate-800/80 border border-slate-700/60 rounded-xl px-2.5 py-1.5 transition cursor-pointer">
+            <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+              <span class="text-slate-300 truncate">${cfg.short}</span>
+              <span style="color:${cfg.color}">${done}/${cfg.total}</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${cfg.color}"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderUniGuide() {
+      const grid = document.getElementById('uni-cards-grid');
+      grid.innerHTML = UNIVERSITIES.map(u => {
+        const active = state.uniFilter === u.code;
+        const count = PROBLEMS.filter(p => p.uni === u.code).length;
+        return `
+          <button onclick="setUniFilter('${u.code}')" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${active ? 'bg-slate-800/95 border-sky-400 ring-2 ring-sky-400/30' : 'bg-slate-900/60 border-slate-700/60 hover:border-slate-500'}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-md text-white" style="background:${u.accent}">${u.code}</span>
+              <span class="text-[11px] font-semibold text-slate-400">${count} зад.</span>
+            </div>
+            <div class="text-xs font-bold text-slate-200">${u.name}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">${u.desc}</div>
+          </button>
+        `;
+      }).join('');
     }
 
     // =========================================================================
-    // 4. РЕНДЕР ВКЛАДКИ «ОБЗОР ТУРНИРОВ»
+    // 4. РЕНДЕР КАРТОЧЕК ЗАДАЧ И РАСШИРЕННАЯ СИСТЕМА ОБРАТНОЙ СВЯЗИ
     // =========================================================================
-    function renderUniversities() {
-      const container = document.getElementById('universities-grid');
-      container.innerHTML = UNIVERSITIES.map(u => `
-        <div class="olymp-card p-5 flex flex-col justify-between relative overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-1.5" style="background:${u.color}"></div>
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-2 mt-1">
-              <div>
-                <span class="inline-block text-xs font-extrabold px-2.5 py-0.5 rounded-md text-white mb-1" style="background:${u.color}">
-                  ${u.code}
-                </span>
-                <h3 class="font-bold text-slate-900 text-base leading-snug">${u.name}</h3>
-                <p class="text-xs text-slate-500 font-medium">${u.place}</p>
-              </div>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-600 mt-2"><strong class="text-slate-800">Формат:</strong> ${u.format}.</p>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1.5"><strong class="text-slate-800">Чему учит 6 класс:</strong> ${u.teaches}</p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-            <span class="text-xs font-semibold text-slate-500 mr-1">Задачи в олимпиаде:</span>
-            ${u.tasks.map(tid => `
-              <button onclick="jumpToTask(${tid})" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-800 hover:text-white text-slate-700 transition cursor-pointer">
-                №${tid}${tid >= 9 ? ' ★' : ''}
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 5. РЕНДЕР КАРТОЧЕК ЗАДАЧ (БЛОК 1 И БЛОК 2)
-    // =========================================================================
-    function createProblemCardHTML(p) {
-      const isAdv = p.block === 2;
-      const statementHTML = p.statement.replace(/\n/g, '<br/>');
-      return `
-        <article id="task-card-${p.id}" class="olymp-card overflow-hidden ${isAdv ? 'border-amber-200' : ''}">
-          <div class="h-1.5 w-full" style="background:${p.color}"></div>
-          <div class="p-5 sm:p-7">
-            <!-- Шапка задачи -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl text-white font-extrabold text-sm shadow-xs" style="background:${p.color}">
-                  ${p.id}
-                </span>
-                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${p.title}</h3>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold px-2.5 py-1 rounded-lg text-white" style="background:${p.color}">
-                  ${p.uni}
-                </span>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
-                  ${p.topic}
-                </span>
-                <span id="solved-badge-${p.id}" class="hidden text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  ✓ Решено
-                </span>
-              </div>
-            </div>
-
-            <!-- Условие -->
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">${statementHTML}</p>
-
-            <!-- Интерактивная лаборатория -->
-            <div class="lab-box p-4 sm:p-5 mb-5">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                  <span>🔬</span> Интерактивная лаборатория
-                </span>
-              </div>
-              <div id="widget-${p.id}"></div>
-            </div>
-
-            <!-- Ввод ответа и подсказка -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <label for="ans-${p.id}" class="text-sm font-bold text-slate-700">Ответ:</label>
-                <div class="flex items-center gap-2">
-                  <input
-                    id="ans-${p.id}"
-                    type="number"
-                    inputmode="numeric"
-                    placeholder="Число"
-                    onkeydown="if(event.key==='Enter') checkAnswer(${p.id})"
-                    class="w-28 sm:w-32 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 font-bold text-slate-900 text-sm"
-                  />
-                  ${p.unit ? `<span class="text-xs font-medium text-slate-500">${p.unit}</span>` : ''}
+    function renderAllCards() {
+      const container = document.getElementById('problems-container');
+      container.innerHTML = PROBLEMS.map(p => {
+        const blk = BLOCKS[p.block];
+        const stmt = p.statement.replace(/\n/g, '<br/>');
+        return `
+          <article id="card-${p.id}" class="glass-card overflow-hidden">
+            <div class="h-1.5 w-full" style="background:${blk.color}"></div>
+            <div class="p-5 sm:p-6 space-y-4">
+              <!-- Шапка карточки -->
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm text-slate-950 shadow-md shrink-0" style="background:${blk.color}">
+                    ${p.id}
+                  </span>
+                  <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug">${p.title}</h3>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${blk.badge}">${blk.short}</span>
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">${p.uni}</span>
+                      <span class="text-[11px] font-semibold text-slate-400">• ${p.topic}</span>
+                    </div>
+                  </div>
                 </div>
-                <button onclick="checkAnswer(${p.id})" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition shadow-xs cursor-pointer">
-                  Проверить
-                </button>
+                <div class="flex items-center gap-2">
+                  <span id="points-badge-${p.id}" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 border border-slate-700">
+                    ${p.points} баллов
+                  </span>
+                  <span id="solved-badge-${p.id}" class="hidden text-xs font-extrabold px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 pop-in">
+                    ✓ Решено! +${p.points} б.
+                  </span>
+                </div>
               </div>
 
-              <button onclick="toggleHint(${p.id})" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-semibold text-xs sm:text-sm transition cursor-pointer">
-                💡 Маленькая подсказка
-              </button>
-            </div>
+              <!-- Условие -->
+              <p class="text-sm sm:text-base text-slate-200 leading-relaxed">${stmt}</p>
 
-            <!-- Обратная связь -->
-            <div id="feedback-${p.id}" class="hidden mt-3 px-4 py-2.5 rounded-xl text-sm font-bold"></div>
+              <!-- Интерактивная лаборатория -->
+              <div class="lab-panel p-4">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+                  <span>🔬</span> Интерактивная лаборатория
+                </div>
+                <div id="widget-${p.id}"></div>
+              </div>
 
-            <!-- Блок подсказки -->
-            <div id="hint-${p.id}" class="hidden mt-3 px-4 py-3 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-950 text-xs sm:text-sm leading-relaxed">
-              <strong class="font-bold">Подсказка:</strong> ${p.hint}
+              <!-- Панель ответа -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <label for="ans-${p.id}" class="text-sm font-bold text-slate-300">Ответ:</label>
+                  <div class="flex items-center gap-1.5">
+                    <input id="ans-${p.id}" type="number" inputmode="numeric" placeholder="Число"
+                      onkeydown="if(event.key==='Enter') checkAnswer(${p.id})"
+                      class="w-28 px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-400/30 font-bold text-white text-sm" />
+                    ${p.unit ? `<span class="text-xs font-medium text-slate-400">${p.unit}</span>` : ''}
+                  </div>
+                  <button onclick="checkAnswer(${p.id})" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition cursor-pointer">
+                    Проверить
+                  </button>
+                  <span id="attempts-label-${p.id}" class="hidden text-xs font-semibold text-slate-400"></span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="toggleHint(${p.id})" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 font-bold text-xs transition cursor-pointer">
+                    💡 Подсказка
+                  </button>
+                  <button id="reveal-btn-${p.id}" onclick="revealSolution(${p.id})" class="hidden px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold text-xs transition cursor-pointer">
+                    📖 Разобрать решение (без баллов)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Обратная связь -->
+              <div id="feedback-${p.id}" class="hidden px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border"></div>
+
+              <!-- Подсказка -->
+              <div id="hint-${p.id}" class="hidden px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs sm:text-sm leading-relaxed">
+                <strong class="text-amber-300">Подсказка:</strong> ${p.hint}
+              </div>
+
+              <!-- Подробный разбор решения (раскрывается после верного ответа или по кнопке после 3 попыток) -->
+              <div id="solution-${p.id}" class="hidden rounded-2xl bg-emerald-950/40 border border-emerald-500/35 p-4 sm:p-5 space-y-3 pop-in">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="text-sm sm:text-base font-extrabold text-emerald-300 flex items-center gap-2">
+                    <span>📘</span> Подробный разбор решения
+                  </h4>
+                  <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/35">
+                    Ключевая идея: ${p.idea}
+                  </span>
+                </div>
+                <ol class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  ${p.steps.map((s, idx) => `
+                    <li class="flex gap-2.5">
+                      <span class="font-extrabold text-emerald-400 shrink-0">Шаг ${idx + 1}:</span>
+                      <span>${s}</span>
+                    </li>
+                  `).join('')}
+                </ol>
+                <div class="pt-2 border-t border-emerald-500/20 text-xs text-slate-300 flex items-start gap-2">
+                  <span class="text-amber-400">🏛️</span>
+                  <span><strong class="text-slate-100">Почему это любят в ${p.uniFull}:</strong> ${p.uniNote}</span>
+                </div>
+              </div>
             </div>
-          </div>
-        </article>
-      `;
+          </article>
+        `;
+      }).join('');
     }
 
-    function renderAllProblemCards() {
-      const b1 = document.getElementById('block1-container');
-      const b2 = document.getElementById('block2-container');
-      b1.innerHTML = PROBLEMS.filter(p => p.block === 1).map(createProblemCardHTML).join('');
-      b2.innerHTML = PROBLEMS.filter(p => p.block === 2).map(createProblemCardHTML).join('');
-    }
-
-    // Проверка ответа
     function checkAnswer(id) {
-      const prob = PROBLEMS.find(p => p.id === id);
+      const p = PROBLEMS.find(x => x.id === id);
       const input = document.getElementById(`ans-${id}`);
       const fb = document.getElementById(`feedback-${id}`);
-      const val = input.value.trim();
+      const valStr = input.value.trim();
 
-      fb.classList.remove('hidden', 'shake-anim', 'pop-in', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
-      fb.classList.add('border');
+      fb.classList.remove('hidden', 'shake-anim', 'pop-in', 'bg-emerald-500/15', 'text-emerald-200', 'border-emerald-400/40', 'bg-rose-500/15', 'text-rose-200', 'border-rose-400/40');
 
-      if (val === '') {
-        fb.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200', 'shake-anim');
+      if (valStr === '') {
+        fb.classList.add('bg-rose-500/15', 'text-rose-200', 'border-rose-400/40', 'shake-anim');
         fb.textContent = 'Введи числовой ответ в поле слева.';
         return;
       }
 
-      if (Number(val) === prob.answer) {
-        solvedSet.add(id);
-        updateProgress();
-        document.getElementById(`solved-badge-${id}`).classList.remove('hidden');
-        fb.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'pop-in');
-        fb.textContent = 'Верно! 🎉 Отличная математическая идея!';
-        try { localStorage.setItem('olymp6_solved', JSON.stringify([...solvedSet])); } catch (e) {}
+      const num = Number(valStr);
+      if (num === p.answer) {
+        const earned = !state.revealed.has(id);
+        if (earned) {
+          state.solved.add(id);
+          document.getElementById(`solved-badge-${id}`).classList.remove('hidden');
+          document.getElementById(`points-badge-${id}`).classList.add('hidden');
+        }
+        document.getElementById(`card-${id}`).classList.add('solved-card');
+        document.getElementById(`solution-${id}`).classList.remove('hidden');
+        document.getElementById(`reveal-btn-${id}`).classList.add('hidden');
+
+        fb.classList.add('bg-emerald-500/15', 'text-emerald-200', 'border-emerald-400/40', 'pop-in');
+        fb.textContent = earned
+          ? `Верно! 🎉 Начислено +${p.points} баллов. Ниже открылся подробный разбор решения!`
+          : `Верно! 🎉 Ответ совпадает (решение уже было открыто ранее).`;
+        updateStats();
       } else {
-        fb.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200', 'shake-anim');
-        fb.textContent = 'Пока неточно — поэкспериментируй на схеме!';
+        state.attempts[id] = (state.attempts[id] || 0) + 1;
+        const att = state.attempts[id];
+        const attLabel = document.getElementById(`attempts-label-${id}`);
+        attLabel.classList.remove('hidden');
+        attLabel.textContent = `Попыток: ${att}`;
+
+        if (att >= 3 && !state.solved.has(id)) {
+          document.getElementById(`reveal-btn-${id}`).classList.remove('hidden');
+        }
+
+        fb.classList.add('bg-rose-500/15', 'text-rose-200', 'border-rose-400/40', 'shake-anim');
+        if (p.commonErrors && p.commonErrors[num]) {
+          fb.innerHTML = `<strong>Диагностика:</strong> ${p.commonErrors[num]}`;
+        } else if (Math.abs(num - p.answer) === 1) {
+          fb.textContent = 'Очень близко — ты ошибся ровно на 1! Перепроверь вычисления или проверь в лаборатории.';
+        } else {
+          fb.textContent = 'Пока неточно. Поэкспериментируй в интерактивной лаборатории выше или нажми «Подсказка»!';
+        }
       }
     }
 
@@ -735,893 +893,715 @@
       document.getElementById(`hint-${id}`).classList.toggle('hidden');
     }
 
+    function revealSolution(id) {
+      state.revealed.add(id);
+      document.getElementById(`solution-${id}`).classList.remove('hidden');
+      document.getElementById(`reveal-btn-${id}`).classList.add('hidden');
+      const fb = document.getElementById(`feedback-${id}`);
+      fb.classList.remove('hidden', 'bg-rose-500/15', 'text-rose-200', 'border-rose-400/40');
+      fb.classList.add('bg-sky-500/15', 'text-sky-200', 'border-sky-400/40');
+      fb.textContent = 'Разбор решения открыт (без начисления баллов). Изучи идею и переходи к следующей задаче!';
+    }
+
     // =========================================================================
-    // 6. ИНТЕРАКТИВНЫЕ ВИДЖЕТЫ (ЗАДАЧИ 1–12)
+    // 5. ВСЕ 18 ИНТЕРАКТИВНЫХ ЛАБОРАТОРИЙ
     // =========================================================================
 
-    // --- ВИДЖЕТ 1: Фонари Гарварда ---
-    const w1State = { lights: [false, false, false, false, false], moves: 0 };
-    function renderWidget1() {
-      const allOn = w1State.lights.every(Boolean);
-      const container = document.getElementById('widget-1');
-      container.innerHTML = `
-        <div class="flex flex-col items-center gap-4">
-          <div class="w-full max-w-xl bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-inner relative overflow-hidden">
-            <svg viewBox="0 0 500 135" class="w-full h-auto select-none">
-              <!-- Земля аллеи -->
-              <rect x="10" y="114" width="480" height="8" rx="4" fill="#334155"/>
-              ${w1State.lights.map((on, i) => {
-                const cx = 60 + i * 95;
-                return `
-                  <g onclick="clickLantern(${i})" class="cursor-pointer group">
-                    <!-- Невидимая область клика -->
-                    <rect x="${cx - 38}" y="8" width="76" height="115" fill="transparent"/>
-                    <!-- Ореол света -->
-                    ${on ? `<circle cx="${cx}" cy="44" r="34" fill="#fbbf24" opacity="0.22"/>` : ''}
-                    <!-- Столб -->
-                    <rect x="${cx - 3}" y="58" width="6" height="56" fill="#64748b"/>
-                    <rect x="${cx - 10}" y="108" width="20" height="7" rx="2" fill="#475569"/>
-                    <!-- Плафон фонаря -->
-                    <path d="M${cx - 14} 32 L${cx + 14} 32 L${cx + 10} 58 L${cx - 10} 58 Z"
-                      fill="${on ? '#fde047' : '#334155'}"
-                      stroke="${on ? '#f59e0b' : '#64748b'}" stroke-width="2.5"
-                      class="${on ? 'lantern-glow' : ''}"/>
-                    <!-- Крышечка -->
-                    <path d="M${cx - 18} 32 Q${cx} 16 ${cx + 18} 32 Z" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
-                    <!-- Номер -->
-                    <text x="${cx}" y="131" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">№${i + 1}</text>
-                  </g>
-                `;
-              }).join('')}
-            </svg>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <span class="text-sm font-bold px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700">
-              Сделано ходов: <span class="text-[#a51c30]">${w1State.moves}</span>
-            </span>
-            ${allOn ? `<span class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 pop-in">✨ Все фонари горят! Можно ли за меньшее число ходов?</span>` : ''}
-            <button onclick="resetWidget1()" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 cursor-pointer">
-              Сбросить
-            </button>
-          </div>
-        </div>
-      `;
-    }
-    function clickLantern(idx) {
-      w1State.moves++;
-      [idx - 1, idx, idx + 1].forEach(i => {
-        if (i >= 0 && i < 5) w1State.lights[i] = !w1State.lights[i];
-      });
-      renderWidget1();
-    }
-    function resetWidget1() {
-      w1State.lights = [false, false, false, false, false];
-      w1State.moves = 0;
-      renderWidget1();
-    }
-
-    // --- ВИДЖЕТ 2: Сад Беркли ---
-    const w2State = { pair1: false, pair2: false };
-    function renderWidget2() {
-      const container = document.getElementById('widget-2');
-      // Сетка 5x5: клетка 44px, отступ 30px -> 220px
-      const cell = 44;
-      const ox = 34, oy = 24;
-      const pt = (x, y) => `${ox + x * cell},${oy + (5 - y) * cell}`;
-      let gridLines = '';
-      for (let i = 0; i <= 5; i++) {
-        gridLines += `<line x1="${ox + i * cell}" y1="${oy}" x2="${ox + i * cell}" y2="${oy + 5 * cell}" stroke="#cbd5e1" stroke-width="1"/>`;
-        gridLines += `<line x1="${ox}" y1="${oy + i * cell}" x2="${ox + 5 * cell}" y2="${oy + i * cell}" stroke="#cbd5e1" stroke-width="1"/>`;
-      }
-      const p1Fill = w2State.pair1 ? '#f59e0b' : '#e2e8f0';
-      const p2Fill = w2State.pair2 ? '#0ea5e9' : '#e2e8f0';
-      container.innerHTML = `
-        <div class="flex flex-col md:flex-row items-center justify-center gap-6">
-          <svg viewBox="0 0 290 275" class="w-full max-w-[280px] h-auto select-none">
-            <!-- Большой квадрат 5x5 -->
-            <rect x="${ox}" y="${oy}" width="${5 * cell}" height="${5 * cell}" fill="#ffffff" stroke="#003262" stroke-width="2.5"/>
-            <!-- 4 угловых треугольника -->
-            <!-- Нижний левый: (0,0)-(2,0)-(0,3) [Пара 1] -->
-            <polygon points="${pt(0,0)} ${pt(2,0)} ${pt(0,3)}" fill="${p1Fill}" fill-opacity="${w2State.pair1 ? 0.55 : 0.45}" stroke="#64748b" stroke-width="1.5" class="cursor-pointer transition" onclick="toggleW2Pair(1)"/>
-            <!-- Верхний правый: (5,5)-(3,5)-(5,2) [Пара 1] -->
-            <polygon points="${pt(5,5)} ${pt(3,5)} ${pt(5,2)}" fill="${p1Fill}" fill-opacity="${w2State.pair1 ? 0.55 : 0.45}" stroke="#64748b" stroke-width="1.5" class="cursor-pointer transition" onclick="toggleW2Pair(1)"/>
-            <!-- Нижний правый: (5,0)-(2,0)-(5,2) [Пара 2] -->
-            <polygon points="${pt(5,0)} ${pt(2,0)} ${pt(5,2)}" fill="${p2Fill}" fill-opacity="${w2State.pair2 ? 0.55 : 0.45}" stroke="#64748b" stroke-width="1.5" class="cursor-pointer transition" onclick="toggleW2Pair(2)"/>
-            <!-- Верхний левый: (0,5)-(3,5)-(0,3) [Пара 2] -->
-            <polygon points="${pt(0,5)} ${pt(3,5)} ${pt(0,3)}" fill="${p2Fill}" fill-opacity="${w2State.pair2 ? 0.55 : 0.45}" stroke="#64748b" stroke-width="1.5" class="cursor-pointer transition" onclick="toggleW2Pair(2)"/>
-
-            <!-- Сетка поверх -->
-            ${gridLines}
-
-            <!-- Повёрнутый квадрат -->
-            <polygon points="${pt(2,0)} ${pt(5,2)} ${pt(3,5)} ${pt(0,3)}" fill="#0f766e" fill-opacity="0.28" stroke="#0f766e" stroke-width="3"/>
-
-            <!-- Вершины -->
-            ${[[2,0],[5,2],[3,5],[0,3]].map(([x,y]) => `<circle cx="${ox + x * cell}" cy="${oy + (5 - y) * cell}" r="4.5" fill="#003262"/>`).join('')}
-
-            <!-- Подписи сторон -->
-            <text x="${ox + 1 * cell}" y="${oy + 5 * cell + 18}" text-anchor="middle" font-size="12" font-weight="700" fill="#003262">2 см</text>
-            <text x="${ox + 3.5 * cell}" y="${oy + 5 * cell + 18}" text-anchor="middle" font-size="12" font-weight="700" fill="#003262">3 см</text>
-            <text x="${ox - 16}" y="${oy + 3.5 * cell + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#003262">3</text>
-            <text x="${ox - 16}" y="${oy + 1 * cell + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#003262">2</text>
-          </svg>
-
-          <div class="max-w-xs space-y-3 text-xs sm:text-sm text-slate-600">
-            <p class="font-semibold text-slate-800">Нажимай на угловые треугольники на чертеже или на кнопки ниже:</p>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="toggleW2Pair(1)" class="px-3 py-1.5 rounded-lg font-bold border cursor-pointer transition ${w2State.pair1 ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-700'}">
-                ${w2State.pair1 ? '✓ ' : ''}Пара 1 (прямоугольник 2×3)
-              </button>
-              <button onclick="toggleW2Pair(2)" class="px-3 py-1.5 rounded-lg font-bold border cursor-pointer transition ${w2State.pair2 ? 'bg-sky-100 border-sky-400 text-sky-900' : 'bg-white border-slate-300 text-slate-700'}">
-                ${w2State.pair2 ? '✓ ' : ''}Пара 2 (прямоугольник 2×3)
-              </button>
-            </div>
-            <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs leading-relaxed">
-              Два одинаковых прямоугольных треугольника с катетами <strong>2</strong> и <strong>3</strong> вместе складываются в один прямоугольник <strong>2×3</strong>!
-            </div>
-          </div>
-        </div>
-      `;
-    }
-    function toggleW2Pair(num) {
-      if (num === 1) w2State.pair1 = !w2State.pair1;
-      else w2State.pair2 = !w2State.pair2;
-      renderWidget2();
-    }
-
-    // --- ВИДЖЕТ 3: Весы Принстона ---
-    const w3State = { pyramids: 1 };
-    function drawShape(type, x, y) {
-      if (type === 'cube') {
-        return `<rect x="${x - 10}" y="${y - 20}" width="20" height="20" rx="3" fill="#003262" stroke="#1e293b" stroke-width="1.5"/>`;
-      }
-      if (type === 'sphere') {
-        return `<circle cx="${x}" cy="${y - 10}" r="10" fill="#e77500" stroke="#9a3412" stroke-width="1.5"/>`;
-      }
-      // pyramid
-      return `<polygon points="${x},${y - 20} ${x - 10},${y} ${x + 10},${y}" fill="#0f766e" stroke="#115e59" stroke-width="1.5"/>`;
-    }
-    function drawScaleSVG(title, leftShapes, rightShapes, isQuestion = false) {
-      const renderPan = (shapes, cx) => {
-        const spacing = 22;
-        const startX = cx - ((shapes.length - 1) * spacing) / 2;
-        return shapes.map((s, idx) => drawShape(s, startX + idx * spacing, 56)).join('');
-      };
-      return `
-        <div class="bg-white border ${isQuestion ? 'border-amber-300 ring-2 ring-amber-100' : 'border-slate-200'} rounded-xl p-3 flex flex-col items-center">
-          <span class="text-xs font-bold ${isQuestion ? 'text-amber-800' : 'text-slate-600'} mb-1">${title}</span>
-          <svg viewBox="0 0 240 100" class="w-full max-w-[230px] h-auto">
-            <!-- Основание весов -->
-            <polygon points="120,66 108,92 132,92" fill="#475569"/>
-            <rect x="92" y="92" width="56" height="5" rx="2.5" fill="#334155"/>
-            <!-- Коромысло -->
-            <line x1="48" y1="64" x2="192" y2="64" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
-            <!-- Чаши -->
-            <line x1="16" y1="58" x2="96" y2="58" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-            <line x1="144" y1="58" x2="224" y2="58" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
-            <line x1="56" y1="58" x2="56" y2="64" stroke="#64748b" stroke-width="2.5"/>
-            <line x1="184" y1="58" x2="184" y2="64" stroke="#64748b" stroke-width="2.5"/>
-            <!-- Центр -->
-            <circle cx="120" cy="64" r="9" fill="${isQuestion ? '#f59e0b' : '#10b981'}"/>
-            <text x="120" y="68" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">${isQuestion ? '?' : '='}</text>
-            <!-- Фигуры -->
-            ${renderPan(leftShapes, 56)}
-            ${renderPan(rightShapes, 184)}
-          </svg>
-        </div>
-      `;
-    }
-    function renderWidget3() {
-      const container = document.getElementById('widget-3');
-      const rightPyramids = Array.from({ length: w3State.pyramids }, () => 'pyramid');
-      container.innerHTML = `
-        <div class="space-y-4">
-          <div class="flex flex-wrap justify-center gap-4 text-xs font-semibold text-slate-600">
-            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-[#003262] inline-block"></span> Куб</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-[#e77500] inline-block"></span> Шар</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-b-[13px] border-b-[#0f766e] inline-block"></span> Пирамида</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            ${drawScaleSVG('Весы №1 (равновесие)', ['cube', 'cube', 'sphere'], ['pyramid', 'pyramid', 'pyramid', 'pyramid', 'pyramid'], false)}
-            ${drawScaleSVG('Весы №2 (равновесие)', ['cube'], ['sphere', 'pyramid'], false)}
-            <div>
-              ${drawScaleSVG('Твоя гипотеза: 1 Куб = ?', ['cube'], rightPyramids, true)}
-              <div class="flex items-center justify-center gap-2 mt-2">
-                <button onclick="changeW3(-1)" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 font-extrabold text-slate-800 cursor-pointer">−</button>
-                <span class="text-xs font-bold text-slate-700 px-2">Пирамид: ${w3State.pyramids}</span>
-                <button onclick="changeW3(1)" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 font-extrabold text-slate-800 cursor-pointer">+</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-    function changeW3(delta) {
-      w3State.pyramids = Math.max(1, Math.min(5, w3State.pyramids + delta));
-      renderWidget3();
-    }
-
-    // --- ВИДЖЕТ 4: Цифровой замок Стэнфорда ---
-    const w4State = { A: 0, B: 0 };
-    function renderWidget4() {
-      const container = document.getElementById('widget-4');
-      const code = `3${w4State.A}5${w4State.B}`;
-      const wheel = (label, val, fixed, key) => `
-        <div class="flex flex-col items-center gap-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${label}</span>
-          ${!fixed ? `<button onclick="stepW4('${key}', 1)" class="w-11 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm cursor-pointer">▲</button>` : `<div class="h-7"></div>`}
-          <div class="w-14 h-16 rounded-xl flex items-center justify-center text-3xl font-extrabold font-mono shadow-inner ${fixed ? 'bg-slate-800 text-slate-300 border border-slate-700' : 'bg-amber-50 text-slate-900 border-2 border-amber-400'}">
-            ${val}
-          </div>
-          ${!fixed ? `<button onclick="stepW4('${key}', -1)" class="w-11 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm cursor-pointer">▼</button>` : `<div class="h-7"></div>`}
-        </div>
-      `;
-      container.innerHTML = `
-        <div class="flex flex-col items-center gap-4">
-          <div class="bg-slate-900 rounded-2xl px-5 py-5 sm:px-8 flex items-center gap-3 sm:gap-4 shadow-lg">
-            ${wheel('1-я', 3, true, '')}
-            ${wheel('Цифра A', w4State.A, false, 'A')}
-            ${wheel('3-я', 5, true, '')}
-            ${wheel('Цифра B', w4State.B, false, 'B')}
-          </div>
-          <div class="text-sm font-bold text-slate-700 bg-white px-4 py-2 rounded-xl border border-slate-200">
-            Текущее число на замке: <span class="font-mono text-lg text-[#8c1515] ml-1">${code}</span>
-          </div>
-        </div>
-      `;
-    }
-    function stepW4(key, delta) {
-      w4State[key] = (w4State[key] + delta + 10) % 10;
-      renderWidget4();
-    }
-
-    // --- ВИДЖЕТ 5: Мосты Карнеги — Меллона ---
-    const W5_EDGES = [
-      { id: 'AB1', from: 'A', to: 'B', label: '1', path: 'M 70 110 Q 145 30 220 55', lx: 145, ly: 50 },
-      { id: 'AB2', from: 'A', to: 'B', label: '2', path: 'M 70 110 Q 155 85 220 55', lx: 152, ly: 93 },
-      { id: 'AC1', from: 'A', to: 'C', label: '3', path: 'M 70 110 Q 145 170 220 175', lx: 145, ly: 168 },
-      { id: 'BC1', from: 'B', to: 'C', label: '4', path: 'M 220 55 L 220 175', lx: 235, ly: 118 },
-      { id: 'BD1', from: 'B', to: 'D', label: '5', path: 'M 220 55 Q 315 20 390 110', lx: 315, ly: 43 },
-      { id: 'BD2', from: 'B', to: 'D', label: '6', path: 'M 220 55 Q 300 95 390 110', lx: 300, ly: 96 },
-      { id: 'CD1', from: 'C', to: 'D', label: '7', path: 'M 220 175 Q 300 125 390 110', lx: 298, ly: 132 },
-      { id: 'CD2', from: 'C', to: 'D', label: '8', path: 'M 220 175 Q 315 160 390 110', lx: 312, ly: 162 },
-      { id: 'CD3', from: 'C', to: 'D', label: '9', path: 'M 220 175 Q 335 205 390 110', lx: 332, ly: 192 }
-    ];
-    const w5State = { current: 'A', trail: [], found: new Set() };
-    function renderWidget5() {
-      const container = document.getElementById('widget-5');
-      const nodes = { A: [70, 110], B: [220, 55], C: [220, 175], D: [390, 110] };
-      container.innerHTML = `
-        <div class="flex flex-col items-center gap-3">
-          <p class="text-xs text-slate-600 text-center">
-            Кликай по доступным дорожкам (подсвечены синим), чтобы пройти от <strong>A</strong> до <strong>D</strong>. Каждый новый маршрут засчитывается!
-          </p>
-          <svg viewBox="0 0 460 220" class="w-full max-w-lg h-auto bg-white rounded-xl border border-slate-200 select-none">
-            <defs>
-              <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
-              </marker>
-              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
-              </marker>
-              <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
-              </marker>
-            </defs>
-
-            ${W5_EDGES.map(e => {
-              const isSelected = w5State.trail.includes(e.id);
-              const isAvailable = e.from === w5State.current;
-              const stroke = isSelected ? '#0f766e' : isAvailable ? '#2563eb' : '#cbd5e1';
-              const marker = isSelected ? 'url(#arr-green)' : isAvailable ? 'url(#arr-blue)' : 'url(#arr-gray)';
-              return `
-                <g onclick="${isAvailable ? `pickEdgeW5('${e.id}')` : ''}" class="${isAvailable ? 'cursor-pointer' : ''}">
-                  <path d="${e.path}" fill="none" stroke="transparent" stroke-width="18"/>
-                  <path d="${e.path}" fill="none" stroke="${stroke}" stroke-width="${isSelected ? 4 : isAvailable ? 3 : 2}" marker-end="${marker}"/>
-                  <circle cx="${e.lx}" cy="${e.ly}" r="10" fill="${isSelected ? '#0f766e' : isAvailable ? '#eff6ff' : '#f8fafc'}" stroke="${stroke}" stroke-width="1.5"/>
-                  <text x="${e.lx}" y="${e.ly + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="${isSelected ? '#ffffff' : isAvailable ? '#1d4ed8' : '#64748b'}">${e.label}</text>
-                </g>
-              `;
-            }).join('')}
-
-            ${Object.entries(nodes).map(([name, [x, y]]) => {
-              const active = w5State.current === name;
-              return `
-                <g>
-                  <circle cx="${x}" cy="${y}" r="20" fill="${active ? '#b91c1c' : '#1e293b'}" stroke="#ffffff" stroke-width="3"/>
-                  <text x="${x}" y="${y + 6}" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">${name}</text>
-                </g>
-              `;
-            }).join('')}
-          </svg>
-
-          <div class="flex flex-wrap items-center justify-center gap-2.5">
-            <span class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl bg-white border border-slate-200">
-              Найдено уникальных путей: <span class="text-emerald-700">${w5State.found.size}</span>
-            </span>
-            <button onclick="resetW5Current()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 cursor-pointer">
-              Начать путь заново (из A)
-            </button>
-            <button onclick="resetW5All()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 cursor-pointer">
-              Очистить список
-            </button>
-          </div>
-          ${w5State.found.size > 0 ? `
-            <div class="flex flex-wrap justify-center gap-1.5 max-w-lg">
-              ${[...w5State.found].map(r => `<span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">${r}</span>`).join('')}
-            </div>
-          ` : ''}
-        </div>
-      `;
-    }
-    function pickEdgeW5(edgeId) {
-      const edge = W5_EDGES.find(e => e.id === edgeId);
-      if (!edge || edge.from !== w5State.current) return;
-      w5State.trail.push(edgeId);
-      w5State.current = edge.to;
-      if (w5State.current === 'D') {
-        const labels = w5State.trail.map(id => W5_EDGES.find(e => e.id === id).label).join('→');
-        w5State.found.add(`дорожки ${labels}`);
-      }
-      renderWidget5();
-    }
-    function resetW5Current() {
-      w5State.current = 'A';
-      w5State.trail = [];
-      renderWidget5();
-    }
-    function resetW5All() {
-      w5State.current = 'A';
-      w5State.trail = [];
-      w5State.found.clear();
-      renderWidget5();
-    }
-
-    // --- ВИДЖЕТ 6: Зеркальные часы Калтеха ---
-    const w6State = { h: 5, m: 50 };
-    function renderWidget6() {
-      const container = document.getElementById('widget-6');
-      const hh = String(w6State.h).padStart(2, '0');
-      const mm = String(w6State.m).padStart(2, '0');
-      const isPal = hh[0] === mm[1] && hh[1] === mm[0];
-      container.innerHTML = `
-        <div class="flex flex-col items-center gap-4">
-          <div class="px-8 py-4 rounded-2xl border-2 transition-all duration-300 ${isPal ? 'bg-slate-900 border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.45)]' : 'bg-slate-900 border-slate-700'}">
-            <div class="digital-clock text-4xl sm:text-5xl font-extrabold font-mono text-center ${isPal ? 'text-amber-300' : 'text-emerald-400'}">
-              ${hh}:${mm}
-            </div>
-            <div class="text-center mt-1.5 h-5">
-              ${isPal ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900">✨ Палиндром!</span>` : `<span class="text-xs text-slate-400">Обычное время</span>`}
-            </div>
-          </div>
-
-          <div class="w-full max-w-md space-y-3 bg-white p-4 rounded-xl border border-slate-200">
-            <div class="flex items-center gap-3">
-              <span class="text-xs font-bold text-slate-600 w-16">Часы: ${hh}</span>
-              <input type="range" min="0" max="23" value="${w6State.h}" oninput="setW6('h', this.value)" class="flex-1 cursor-pointer"/>
-            </div>
-            <div class="flex items-center gap-3">
-              <span class="text-xs font-bold text-slate-600 w-16">Минуты: ${mm}</span>
-              <input type="range" min="0" max="59" value="${w6State.m}" oninput="setW6('m', this.value)" class="flex-1 cursor-pointer"/>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-    function setW6(part, val) {
-      w6State[part] = Number(val);
-      renderWidget6();
-    }
-
-    // --- ВИДЖЕТ 7: Рыцари и Лжецы Йеля ---
-    const W7_PEOPLE = [
-      { name: 'Аня', quote: '«Среди нас ровно один Лжец».', color: '#e11d48', emoji: '👩‍🎓' },
-      { name: 'Боря', quote: '«Среди нас ровно два Лжеца».', color: '#2563eb', emoji: '🧑‍🎓' },
-      { name: 'Вика', quote: '«Боря и Глеб — оба Лжецы».', color: '#0f766e', emoji: '👧' },
-      { name: 'Глеб', quote: '«Аня — Рыцарь».', color: '#d97706', emoji: '👦' }
-    ];
-    // 0 = ?, 1 = Рыцарь, 2 = Лжец
-    const w7State = [0, 0, 0, 0];
-    function renderWidget7() {
-      const container = document.getElementById('widget-7');
-      const knights = w7State.filter(v => v === 1).length;
-      const liars = w7State.filter(v => v === 2).length;
-      const badge = (st) => {
-        if (st === 1) return `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold">🛡️ Рыцарь</span>`;
-        if (st === 2) return `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 text-xs font-bold">🎭 Лжец</span>`;
-        return `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold">❓ Нажми, чтобы выбрать</span>`;
-      };
-      container.innerHTML = `
-        <div class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            ${W7_PEOPLE.map((p, i) => `
-              <button onclick="cycleW7(${i})" class="text-left bg-white hover:bg-slate-50 border ${w7State[i] === 1 ? 'border-emerald-400 ring-2 ring-emerald-100' : w7State[i] === 2 ? 'border-rose-400 ring-2 ring-rose-100' : 'border-slate-200'} rounded-xl p-3.5 transition cursor-pointer flex flex-col justify-between gap-2.5">
-                <div>
-                  <div class="flex items-center gap-2 mb-2">
-                    <span class="w-9 h-9 rounded-full flex items-center justify-center text-lg bg-slate-100">${p.emoji}</span>
-                    <span class="font-extrabold text-slate-900 text-sm">${p.name}</span>
-                  </div>
-                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-700 leading-snug">
-                    ${p.quote}
-                  </div>
-                </div>
-                <div>${badge(w7State[i])}</div>
-              </button>
-            `).join('')}
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600 bg-white px-4 py-2 rounded-xl border border-slate-200">
-            <span>Твоя гипотеза: 🛡️ Рыцарей — ${knights}, 🎭 Лжецов — ${liars}</span>
-            <button onclick="resetW7()" class="text-slate-500 hover:text-slate-900 underline cursor-pointer">Сбросить роли</button>
-          </div>
-        </div>
-      `;
-    }
-    function cycleW7(i) {
-      w7State[i] = (w7State[i] + 1) % 3;
-      renderWidget7();
-    }
-    function resetW7() {
-      for (let i = 0; i < 4; i++) w7State[i] = 0;
-      renderWidget7();
-    }
-
-    // --- ВИДЖЕТ 8: Числовая змейка Ватерлоо ---
-    const w8State = { rows: 3 };
-    function renderWidget8() {
-      const container = document.getElementById('widget-8');
-      let rowsHTML = '';
-      for (let r = 1; r <= w8State.rows; r++) {
-        const isOdd = r % 2 === 1;
-        const start = (r - 1) * 4 + 1;
-        const nums = isOdd ? [start, start + 1, start + 2, start + 3] : [start + 3, start + 2, start + 1, start];
-        rowsHTML += `
-          <tr class="${isOdd ? 'bg-white' : 'bg-teal-50/50'}">
-            <td class="px-2.5 py-2 text-xs font-bold text-slate-500 border border-slate-200 whitespace-nowrap">
-              ${r}-я <span class="${isOdd ? 'text-teal-700' : 'text-amber-700'} ml-1">${isOdd ? '→' : '←'}</span>
-            </td>
-            ${nums.map(n => `
-              <td class="px-3 py-2 text-center font-mono font-bold text-sm border border-slate-200 ${n % 4 === 0 ? 'text-teal-800 bg-teal-100/50' : 'text-slate-800'}">
-                ${n}
-              </td>
-            `).join('')}
-          </tr>
+    // --- ВИДЖЕТ 1: Лестница Гарварда (0..6) ---
+    const w1 = { pos: 0, path: [], routes: new Set() };
+    function renderW1() {
+      const el = document.getElementById('widget-1');
+      let stepsSVG = '';
+      for (let i = 0; i <= 6; i++) {
+        const x = 30 + i * 56;
+        const y = 148 - i * 18;
+        const active = w1.pos === i;
+        stepsSVG += `
+          <rect x="${x}" y="${y}" width="56" height="${170 - y}" rx="3" fill="${active ? '#38bdf8' : '#1e293b'}" stroke="#475569" stroke-width="1.5"/>
+          <text x="${x + 28}" y="${y + 15}" text-anchor="middle" font-size="11" font-weight="800" fill="${active ? '#0f172a' : '#94a3b8'}">${i}</text>
         `;
       }
-      container.innerHTML = `
+      const px = 30 + w1.pos * 56 + 28;
+      const py = 148 - w1.pos * 18 - 14;
+      el.innerHTML = `
         <div class="flex flex-col items-center gap-3">
-          <div class="w-full max-w-md overflow-x-auto">
-            <table class="w-full border-collapse rounded-xl overflow-hidden shadow-xs">
-              <thead>
-                <tr class="bg-[#0f766e] text-white text-xs">
-                  <th class="px-2.5 py-2 border border-teal-700 text-left">Строка</th>
-                  <th class="px-3 py-2 border border-teal-700">Ст. 1</th>
-                  <th class="px-3 py-2 border border-teal-700">Ст. 2</th>
-                  <th class="px-3 py-2 border border-teal-700">Ст. 3</th>
-                  <th class="px-3 py-2 border border-teal-700">Ст. 4</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHTML}</tbody>
-            </table>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <button onclick="addRowW8()" ${w8State.rows >= 6 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl bg-[#0f766e] hover:bg-teal-800 disabled:opacity-40 text-white text-xs font-bold cursor-pointer">
-              + Добавить строку (${w8State.rows}/6)
-            </button>
-            <button onclick="resetW8()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
-              Сбросить
-            </button>
-          </div>
-        </div>
-      `;
-    }
-    function addRowW8() {
-      if (w8State.rows < 6) {
-        w8State.rows++;
-        renderWidget8();
-      }
-    }
-    function resetW8() {
-      w8State.rows = 3;
-      renderWidget8();
-    }
-
-    // --- ВИДЖЕТ 9: Тайна раскраски куба 4×4×4 (Изометрический SVG) ---
-    const w9State = { filter: 'all' };
-    function renderWidget9() {
-      const container = document.getElementById('widget-9');
-      // Рисуем 3 видимые грани 4x4x4 в изометрии (painter's order: ix + iy + iz)
-      const cx0 = 170, cy0 = 205;
-      const dx = 22, dy = 12.5, dz = 25;
-      const proj = (x, y, z) => [cx0 + (x - y) * dx, cy0 + (x + y) * dy - z * dz];
-
-      const cubes = [];
-      for (let ix = 0; ix < 4; ix++) {
-        for (let iy = 0; iy < 4; iy++) {
-          for (let iz = 0; iz < 4; iz++) {
-            // Видимы только кубики на внешних передних/верхней гранях
-            if (ix === 3 || iy === 3 || iz === 3) {
-              const painted = (ix === 0 || ix === 3 ? 1 : 0) + (iy === 0 || iy === 3 ? 1 : 0) + (iz === 0 || iz === 3 ? 1 : 0);
-              cubes.push({ ix, iy, iz, painted, depth: ix + iy + iz });
-            }
-          }
-        }
-      }
-      cubes.sort((a, b) => a.depth - b.depth);
-
-      const svgCubes = cubes.map(c => {
-        const match =
-          w9State.filter === 'all' ||
-          (w9State.filter === 'vertex' && c.painted === 3) ||
-          (w9State.filter === 'edge' && c.painted === 2) ||
-          (w9State.filter === 'face' && c.painted === 1);
-
-        const topFill = match ? (c.painted === 2 && w9State.filter === 'edge' ? '#f59e0b' : '#3b82f6') : '#e2e8f0';
-        const leftFill = match ? (c.painted === 2 && w9State.filter === 'edge' ? '#d97706' : '#1d4ed8') : '#cbd5e1';
-        const rightFill = match ? (c.painted === 2 && w9State.filter === 'edge' ? '#b45309' : '#2563eb') : '#d5dde7';
-        const op = match ? 1 : 0.35;
-
-        const p = (ax, ay, az) => proj(c.ix + ax, c.iy + ay, c.iz + az).join(',');
-        // Верхняя грань (z+1)
-        const fTop = `<polygon points="${p(0,0,1)} ${p(1,0,1)} ${p(1,1,1)} ${p(0,1,1)}" fill="${topFill}" stroke="#ffffff" stroke-width="1.2"/>`;
-        // Левая видимая грань (y+1)
-        const fLeft = `<polygon points="${p(0,1,0)} ${p(1,1,0)} ${p(1,1,1)} ${p(0,1,1)}" fill="${leftFill}" stroke="#ffffff" stroke-width="1.2"/>`;
-        // Правая видимая грань (x+1)
-        const fRight = `<polygon points="${p(1,0,0)} ${p(1,1,0)} ${p(1,1,1)} ${p(1,0,1)}" fill="${rightFill}" stroke="#ffffff" stroke-width="1.2"/>`;
-
-        return `<g opacity="${op}">${fTop}${fLeft}${fRight}</g>`;
-      }).join('');
-
-      const btns = [
-        { k: 'all', label: 'Все кубики' },
-        { k: 'vertex', label: 'Вершины (3 грани)' },
-        { k: 'edge', label: 'Рёбра без вершин (2 грани)' },
-        { k: 'face', label: 'Центры граней (1 грань)' }
-      ];
-
-      container.innerHTML = `
-        <div class="flex flex-col md:flex-row items-center justify-center gap-6">
-          <svg viewBox="0 0 340 275" class="w-full max-w-[300px] h-auto select-none">
-            ${svgCubes}
+          <svg viewBox="0 0 450 175" class="w-full max-w-lg h-auto select-none">
+            ${stepsSVG}
+            <circle cx="${px}" cy="${py}" r="11" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+            <text x="${px}" y="${py + 4}" text-anchor="middle" font-size="11">🏃</text>
           </svg>
-          <div class="flex flex-col gap-2 max-w-xs w-full">
-            <span class="text-xs font-bold text-slate-600 mb-1">Подсветить тип кубиков:</span>
-            ${btns.map(b => `
-              <button onclick="setW9Filter('${b.k}')" class="px-3.5 py-2 rounded-xl text-left text-xs sm:text-sm font-bold border transition cursor-pointer ${w9State.filter === b.k ? 'bg-amber-600 text-white border-amber-700 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-                ${b.label}
-              </button>
-            `).join('')}
-            <p class="text-[11px] text-slate-500 mt-1">
-              На рисунке видны 3 передние грани куба, но не забудь посчитать и невидимые задние рёбра!
-            </p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button onclick="stepW1(1)" ${w1.pos + 1 > 6 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-35 text-slate-950 font-extrabold text-xs cursor-pointer">Шаг +1</button>
+            <button onclick="stepW1(2)" ${w1.pos + 2 > 6 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-35 text-white font-extrabold text-xs cursor-pointer">Шаг +2</button>
+            <button onclick="resetW1()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer">Сброс пути</button>
+            <span class="text-xs font-bold text-slate-300 ml-2">Найдено маршрутов: <span class="text-emerald-400">${w1.routes.size}</span></span>
           </div>
+          ${w1.routes.size > 0 ? `<div class="flex flex-wrap justify-center gap-1.5 max-w-lg">${[...w1.routes].map(r => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${r}</span>`).join('')}</div>` : ''}
         </div>
       `;
     }
-    function setW9Filter(f) {
-      w9State.filter = f;
-      renderWidget9();
+    function stepW1(d) {
+      if (w1.pos + d > 6) return;
+      w1.pos += d;
+      w1.path.push(d);
+      if (w1.pos === 6) w1.routes.add(w1.path.join('+'));
+      renderW1();
     }
+    function resetW1() { w1.pos = 0; w1.path = []; renderW1(); }
 
-    // --- ВИДЖЕТ 10: Муравьи на линейке ---
-    const w10State = { t: 0, running: false, ghost: false, raf: null, lastTs: 0 };
-    // Расчёт позиций 3 муравьёв на момент времени t (до 20 сек)
-    // Исходно: A=20 (+1), B=45 (-1), C=70 (-1)
-    // Встреча A и B происходит в t = (45 - 20)/2 = 12.5 с, x = 32.5 см.
-    // До t=20 других встреч нет (т.к. B и C идут с одинаковой скоростью влево, а отскочивший вправо B в t=12.5 с из 32.5 встречает C из 70-12.5=57.5 в t = 12.5 + 25/2 = 25 с).
-    function getAntsAt(t, ghostMode) {
-      if (ghostMode) {
-        return [
-          { x: 20 + t, dir: 1, color: '#e11d48', name: '1' },
-          { x: 45 - t, dir: -1, color: '#2563eb', name: '2' },
-          { x: 70 - t, dir: -1, color: '#0f766e', name: '3' }
-        ];
-      }
-      if (t <= 12.5) {
-        return [
-          { x: 20 + t, dir: 1, color: '#e11d48', name: '1' },
-          { x: 45 - t, dir: -1, color: '#2563eb', name: '2' },
-          { x: 70 - t, dir: -1, color: '#0f766e', name: '3' }
-        ];
-      }
-      const dt = t - 12.5;
-      return [
-        { x: 32.5 - dt, dir: -1, color: '#e11d48', name: '1' },
-        { x: 32.5 + dt, dir: 1, color: '#2563eb', name: '2' },
-        { x: 70 - t, dir: -1, color: '#0f766e', name: '3' }
-      ];
-    }
-    function renderWidget10() {
-      const container = document.getElementById('widget-10');
-      const ants = getAntsAt(w10State.t, w10State.ghost);
-      const mapX = cm => 30 + (cm / 100) * 440;
-      const ticks = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
-
-      container.innerHTML = `
+    // --- ВИДЖЕТ 2: Мосты кампуса Беркли (граф A-B-C-D-E) ---
+    const W2_NODES = { A: [45, 95], B: [155, 40], C: [175, 150], D: [295, 60], E: [405, 110] };
+    const W2_EDGES = [
+      { id: 'AB', u: 'A', v: 'B', w: 3 }, { id: 'AC', u: 'A', v: 'C', w: 7 },
+      { id: 'BC', u: 'B', v: 'C', w: 2 }, { id: 'BD', u: 'B', v: 'D', w: 6 },
+      { id: 'CD', u: 'C', v: 'D', w: 3 }, { id: 'CE', u: 'C', v: 'E', w: 8 },
+      { id: 'DE', u: 'D', v: 'E', w: 2 }
+    ];
+    const w2 = { cur: 'A', used: [], total: 0 };
+    function renderW2() {
+      const el = document.getElementById('widget-2');
+      el.innerHTML = `
         <div class="flex flex-col items-center gap-3">
-          <svg viewBox="0 0 500 115" class="w-full max-w-xl h-auto bg-white rounded-xl border border-slate-200 select-none">
-            <!-- Линейка -->
-            <rect x="30" y="62" width="440" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-            ${ticks.map(cm => `
-              <line x1="${mapX(cm)}" y1="62" x2="${mapX(cm)}" y2="70" stroke="#92400e" stroke-width="1.5"/>
-              <text x="${mapX(cm)}" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">${cm}</text>
-            `).join('')}
-
-            <!-- Муравьи -->
-            ${ants.map(a => {
-              const cx = mapX(a.x);
-              const arrow = a.dir > 0 ? `M${cx + 12} 42 L${cx + 22} 42 M${cx + 18} 38 L${cx + 22} 42 L${cx + 18} 46` : `M${cx - 12} 42 L${cx - 22} 42 M${cx - 18} 38 L${cx - 22} 42 L${cx - 18} 46`;
+          <svg viewBox="0 0 450 190" class="w-full max-w-lg h-auto select-none">
+            ${W2_EDGES.map(e => {
+              const [x1, y1] = W2_NODES[e.u], [x2, y2] = W2_NODES[e.v];
+              const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+              const isUsed = w2.used.includes(e.id);
+              const canClick = (e.u === w2.cur || e.v === w2.cur) && !isUsed && w2.cur !== 'E';
+              const stroke = isUsed ? '#10b981' : canClick ? '#38bdf8' : '#475569';
               return `
-                <g opacity="${w10State.ghost ? 0.78 : 1}">
-                  <circle cx="${cx}" cy="44" r="10" fill="${a.color}" stroke="#ffffff" stroke-width="2"/>
-                  <text x="${cx}" y="48" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">${a.name}</text>
-                  <path d="${arrow}" stroke="${a.color}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <g onclick="${canClick ? `pickW2('${e.id}')` : ''}" class="${canClick ? 'cursor-pointer' : ''}">
+                  <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="18"/>
+                  <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${isUsed ? 4.5 : canClick ? 3 : 2}"/>
+                  <circle cx="${mx}" cy="${my}" r="11" fill="#0f172a" stroke="${stroke}" stroke-width="1.8"/>
+                  <text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="${isUsed ? '#34d399' : '#e2e8f0'}">${e.w}</text>
                 </g>
               `;
             }).join('')}
+            ${Object.entries(W2_NODES).map(([k, [x, y]]) => `
+              <g>
+                <circle cx="${x}" cy="${y}" r="18" fill="${w2.cur === k ? '#38bdf8' : '#1e293b'}" stroke="#ffffff" stroke-width="2.2"/>
+                <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="${w2.cur === k ? '#0f172a' : '#ffffff'}">${k}</text>
+              </g>
+            `).join('')}
           </svg>
-
-          <div class="flex flex-wrap items-center justify-center gap-2.5">
-            <span class="font-mono text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-white border border-slate-200">
-              Время: ${w10State.t.toFixed(1)} / 20.0 с
+          <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200">
+              Сейчас в: <span class="text-sky-400">${w2.cur}</span> · Время пути: <span class="text-emerald-400">${w2.total} мин</span>
             </span>
-            <button onclick="toggleW10Run()" class="px-4 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">
-              ${w10State.running ? '⏸ Пауза' : (w10State.t >= 20 ? '↺ Заново (20 с)' : '▶ Запустить на 20 с')}
-            </button>
-            <button onclick="resetW10()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold cursor-pointer">
-              Сбросить
-            </button>
-            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 bg-white px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer">
-              <input type="checkbox" ${w10State.ghost ? 'checked' : ''} onchange="toggleW10Ghost(this.checked)" class="accent-amber-600"/>
-              Показать как «призраков»
-            </label>
-          </div>
-          <p class="text-[11px] text-slate-500 text-center max-w-lg">
-            Обрати внимание на отметку 12.5 с: в режиме «призраков» точки муравьёв находятся в тех же самых местах, что и при развороте!
-          </p>
-        </div>
-      `;
-    }
-    function toggleW10Run() {
-      if (w10State.t >= 20) w10State.t = 0;
-      w10State.running = !w10State.running;
-      if (w10State.running) {
-        w10State.lastTs = performance.now();
-        w10State.raf = requestAnimationFrame(stepW10);
-      } else if (w10State.raf) {
-        cancelAnimationFrame(w10State.raf);
-      }
-      renderWidget10();
-    }
-    function stepW10(ts) {
-      if (!w10State.running) return;
-      const dt = (ts - w10State.lastTs) / 1000;
-      w10State.lastTs = ts;
-      w10State.t = Math.min(20, w10State.t + dt * 3.2); // слегка ускорено для удобства наблюдения
-      renderWidget10();
-      if (w10State.t >= 20) {
-        w10State.running = false;
-        renderWidget10();
-        return;
-      }
-      w10State.raf = requestAnimationFrame(stepW10);
-    }
-    function resetW10() {
-      w10State.running = false;
-      if (w10State.raf) cancelAnimationFrame(w10State.raf);
-      w10State.t = 0;
-      renderWidget10();
-    }
-    function toggleW10Ghost(checked) {
-      w10State.ghost = checked;
-      renderWidget10();
-    }
-
-    // --- ВИДЖЕТ 11: Карточки с суммой 21 ---
-    const w11State = { selected: new Set() };
-    function renderWidget11() {
-      const container = document.getElementById('widget-11');
-      const conflicts = new Set();
-      let conflictPair = null;
-      for (const n of w11State.selected) {
-        const pair = 21 - n;
-        if (w11State.selected.has(pair)) {
-          conflicts.add(n);
-          conflicts.add(pair);
-          if (!conflictPair) conflictPair = [Math.min(n, pair), Math.max(n, pair)];
-        }
-      }
-      container.innerHTML = `
-        <div class="space-y-3">
-          <p class="text-xs text-slate-600 text-center">
-            Попробуй выбрать как можно больше карточек так, чтобы ни у каких двух сумма не была равна <strong>21</strong>!
-          </p>
-          <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 max-w-2xl mx-auto">
-            ${Array.from({ length: 20 }, (_, i) => i + 1).map(n => {
-              const sel = w11State.selected.has(n);
-              const bad = conflicts.has(n);
-              let cls = 'bg-white border-slate-300 text-slate-800 hover:bg-slate-50';
-              if (bad) cls = 'bg-rose-600 border-rose-700 text-white shadow-md shake-anim';
-              else if (sel) cls = 'bg-emerald-600 border-emerald-700 text-white shadow-sm';
-              return `
-                <button onclick="toggleW11(${n})" class="h-11 rounded-xl border-2 font-extrabold text-sm transition cursor-pointer ${cls}">
-                  ${n}
-                </button>
-              `;
-            }).join('')}
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <span class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl bg-white border border-slate-200">
-              Выбрано карточек: <span class="text-emerald-700">${w11State.selected.size}</span>
-            </span>
-            ${conflictPair ? `<span class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 border border-rose-300">💥 Найдена пара: ${conflictPair[0]} + ${conflictPair[1]} = 21!</span>` : ''}
-            <button onclick="resetW11()" class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 cursor-pointer">
-              Сбросить
-            </button>
+            <button onclick="resetW2()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">Сбросить путь</button>
           </div>
         </div>
       `;
     }
-    function toggleW11(n) {
-      if (w11State.selected.has(n)) w11State.selected.delete(n);
-      else w11State.selected.add(n);
-      renderWidget11();
+    function pickW2(id) {
+      const e = W2_EDGES.find(x => x.id === id);
+      if (!e) return;
+      w2.cur = e.u === w2.cur ? e.v : e.u;
+      w2.used.push(id);
+      w2.total += e.w;
+      renderW2();
     }
-    function resetW11() {
-      w11State.selected.clear();
-      renderWidget11();
-    }
+    function resetW2() { w2.cur = 'A'; w2.used = []; w2.total = 0; renderW2(); }
 
-    // --- ВИДЖЕТ 12: Шоколадка Guts Round (интерактивная 3×4 + схема 5×6) ---
-    const w12State = {
-      pieces: [{ id: 1, x: 0, y: 0, w: 4, h: 3, ox: 0, oy: 0 }],
-      breaks: 0,
-      nextId: 2
-    };
-    function renderWidget12() {
-      const container = document.getElementById('widget-12');
-      const cell = 38;
-      const padX = 28, padY = 22;
-      const done = w12State.pieces.every(p => p.w === 1 && p.h === 1);
-
-      const piecesSVG = w12State.pieces.map(p => {
-        const px = padX + p.x * cell + p.ox;
-        const py = padY + p.y * cell + p.oy;
-        let squares = '';
-        for (let r = 0; r < p.h; r++) {
-          for (let c = 0; c < p.w; c++) {
-            const sx = px + c * cell;
-            const sy = py + r * cell;
-            squares += `
-              <rect x="${sx + 1}" y="${sy + 1}" width="${cell - 2}" height="${cell - 2}" rx="4" fill="#6b3e26" stroke="#4a2816" stroke-width="1.5"/>
-              <rect x="${sx + 6}" y="${sy + 6}" width="${cell - 12}" height="${cell - 12}" rx="2" fill="#7c4a2d" stroke="#8f5838" stroke-width="1"/>
-            `;
-          }
-        }
-        // Кликабельные линии разлома внутри куска
-        let cuts = '';
-        for (let c = 1; c < p.w; c++) {
-          const lx = px + c * cell;
-          cuts += `
-            <g class="choc-cut-line" onclick="breakChoc(${p.id}, 'v', ${c})">
-              <line x1="${lx}" y1="${py}" x2="${lx}" y2="${py + p.h * cell}" stroke="transparent" stroke-width="12"/>
-              <line class="cut-visual" x1="${lx}" y1="${py + 2}" x2="${lx}" y2="${py + p.h * cell - 2}" stroke="#fde68a" stroke-width="2" stroke-dasharray="4 3" opacity="0.55"/>
-            </g>
-          `;
-        }
-        for (let r = 1; r < p.h; r++) {
-          const ly = py + r * cell;
-          cuts += `
-            <g class="choc-cut-line" onclick="breakChoc(${p.id}, 'h', ${r})">
-              <line x1="${px}" y1="${ly}" x2="${px + p.w * cell}" y2="${ly}" stroke="transparent" stroke-width="12"/>
-              <line class="cut-visual" x1="${px + 2}" y1="${ly}" x2="${px + p.w * cell - 2}" y2="${ly}" stroke="#fde68a" stroke-width="2" stroke-dasharray="4 3" opacity="0.55"/>
-            </g>
-          `;
-        }
-        return `<g>${squares}${cuts}</g>`;
-      }).join('');
-
-      // Мини-схема большой плитки 5×6 из условия
-      let bigSquares = '';
-      for (let r = 0; r < 5; r++) {
-        for (let c = 0; c < 6; c++) {
-          bigSquares += `<rect x="${12 + c * 22}" y="${12 + r * 22}" width="20" height="20" rx="3" fill="#6b3e26" stroke="#4a2816" stroke-width="1"/>`;
-        }
+    // --- ВИДЖЕТ 3: Печенье в столовой Ватерлоо ---
+    const w3 = { total: 12 };
+    function renderW3() {
+      const el = document.getElementById('widget-3');
+      const half = w3.total / 2;
+      const rem = w3.total - half - 3;
+      const third = w3.total / 3;
+      const match = rem === third;
+      let cookies = '';
+      for (let i = 0; i < w3.total; i++) {
+        const col = i % 12, row = Math.floor(i / 12);
+        const cx = 24 + col * 28, cy = 24 + row * 28;
+        let fill = '#10b981', op = 1;
+        if (i < half) { fill = '#475569'; op = 0.45; }
+        else if (i < half + 3) { fill = '#f59e0b'; }
+        cookies += `<circle cx="${cx}" cy="${cy}" r="10" fill="${fill}" opacity="${op}" stroke="#0f172a" stroke-width="1.5"/>`;
       }
+      el.innerHTML = `
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-full max-w-md flex items-center gap-3">
+            <span class="text-xs font-bold text-slate-300 whitespace-nowrap">Всего: ${w3.total}</span>
+            <input type="range" min="6" max="36" step="6" value="${w3.total}" oninput="w3.total=Number(this.value);renderW3()" class="flex-1 cursor-pointer"/>
+          </div>
+          <svg viewBox="0 0 360 100" class="w-full max-w-md h-auto bg-slate-900/70 rounded-xl border border-slate-700/60">
+            ${cookies}
+          </svg>
+          <div class="flex flex-wrap justify-center gap-3 text-xs font-bold">
+            <span class="text-slate-400">⬛ Половина: ${half}</span>
+            <span class="text-amber-400">🟠 Ещё 3 шт.</span>
+            <span class="text-emerald-400">🟢 Осталось: ${rem}</span>
+            <span class="px-2.5 py-0.5 rounded-lg ${match ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-slate-800 text-slate-300'}">
+              Треть от ${w3.total} = ${third} ${match ? '✓ Совпало!' : '≠ ' + rem}
+            </span>
+          </div>
+        </div>
+      `;
+    }
 
-      container.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
-          <div class="lg:col-span-2 flex flex-col items-center gap-3">
-            <p class="text-xs text-slate-600 text-center">
-              <strong>Тренировочная плитка 3×4:</strong> нажимай на пунктирные линии, чтобы ломать куски!
-            </p>
-            <svg viewBox="0 0 260 190" class="w-full max-w-[290px] h-auto bg-white rounded-xl border border-slate-200 select-none">
-              ${piecesSVG}
-            </svg>
-            <div class="flex flex-wrap items-center justify-center gap-2.5">
-              <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-slate-200">
-                Разломов: <span class="text-amber-700">${w12State.breaks}</span>
-              </span>
-              <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-slate-200">
-                Кусков сейчас: <span class="text-emerald-700">${w12State.pieces.length}</span> / 12
-              </span>
-              <button onclick="resetW12()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 cursor-pointer">
-                Новая плитка 3×4
-              </button>
+    // --- ВИДЖЕТ 4: Часы Стэнфорда ---
+    const w4 = { hour: 4 };
+    function renderW4() {
+      const el = document.getElementById('widget-4');
+      const cx = 100, cy = 100, r = 80;
+      const deg = (w4.hour % 12) * 30;
+      const minorDeg = Math.min(deg, 360 - deg);
+      const rad = (deg - 90) * Math.PI / 180;
+      const hx = cx + 48 * Math.cos(rad), hy = cy + 48 * Math.sin(rad);
+      // Дуга меньшего угла
+      const sweep = deg <= 180 ? 1 : 0;
+      const ax = cx + 32 * Math.cos(rad), ay = cy + 32 * Math.sin(rad);
+      const arcPath = minorDeg === 0 ? '' : `M ${cx} ${cy} L ${cx} ${cy - 32} A 32 32 0 0 ${sweep} ${ax} ${ay} Z`;
+      let nums = '';
+      for (let i = 1; i <= 12; i++) {
+        const a = (i * 30 - 90) * Math.PI / 180;
+        nums += `<text x="${cx + 66 * Math.cos(a)}" y="${cy + 66 * Math.sin(a) + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#cbd5e1">${i}</text>`;
+      }
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <svg viewBox="0 0 200 200" class="w-44 h-44 select-none">
+            <circle cx="100" cy="100" r="84" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            ${arcPath ? `<path d="${arcPath}" fill="rgba(56, 189, 248, 0.35)" stroke="#38bdf8" stroke-width="1.5"/>` : ''}
+            ${nums}
+            <line x1="100" y1="100" x2="100" y2="34" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <line x1="100" y1="100" x2="${hx}" y2="${hy}" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="5" fill="#ffffff"/>
+          </svg>
+          <div class="space-y-2.5 text-center sm:text-left">
+            <div class="text-sm font-extrabold text-white">Время: <span class="text-sky-400">${w4.hour}:00</span></div>
+            <div class="flex items-center justify-center sm:justify-start gap-2">
+              <button onclick="w4.hour=w4.hour===1?12:w4.hour-1;renderW4()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer">◀ −1 час</button>
+              <button onclick="w4.hour=w4.hour===12?1:w4.hour+1;renderW4()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer">+1 час ▶</button>
             </div>
-            ${done ? `<div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 pop-in">🍫 Готово! Для 12 долек вышло ровно ${w12State.breaks} разломов. А сколько будет для 5×6?</div>` : ''}
-          </div>
-
-          <!-- Схема плитки 5×6 из условия -->
-          <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center">
-            <span class="text-xs font-bold text-slate-700 mb-2">Плитка из задачи (5×6)</span>
-            <svg viewBox="0 0 156 134" class="w-40 h-auto">
-              ${bigSquares}
-            </svg>
-            <span class="text-[11px] text-slate-500 mt-1.5">5 рядов × 6 долек</span>
+            <div class="text-xs text-slate-400">1 деление = 30°. Посчитай деления для 4:00!</div>
           </div>
         </div>
       `;
     }
-    function breakChoc(pieceId, dir, splitAt) {
-      const idx = w12State.pieces.findIndex(p => p.id === pieceId);
-      if (idx === -1) return;
-      const p = w12State.pieces[idx];
-      w12State.pieces.splice(idx, 1);
-      w12State.breaks++;
-      const gap = 7;
-      if (dir === 'v') {
-        w12State.pieces.push(
-          { id: w12State.nextId++, x: p.x, y: p.y, w: splitAt, h: p.h, ox: p.ox - gap / 2, oy: p.oy },
-          { id: w12State.nextId++, x: p.x + splitAt, y: p.y, w: p.w - splitAt, h: p.h, ox: p.ox + gap / 2, oy: p.oy }
-        );
-      } else {
-        w12State.pieces.push(
-          { id: w12State.nextId++, x: p.x, y: p.y, w: p.w, h: splitAt, ox: p.ox, oy: p.oy - gap / 2 },
-          { id: w12State.nextId++, x: p.x, y: p.y + splitAt, w: p.w, h: p.h - splitAt, ox: p.ox, oy: p.oy + gap / 2 }
-        );
-      }
-      renderWidget12();
+
+    // --- ВИДЖЕТ 5: Носки в Йеле ---
+    const w5 = { drawn: [] };
+    function renderW5() {
+      const el = document.getElementById('widget-5');
+      const counts = { blue: 0, yellow: 0, white: 0 };
+      w5.drawn.forEach(c => counts[c]++);
+      const hasPair = Object.values(counts).some(v => v >= 2);
+      const colors = { blue: '#3b82f6', yellow: '#facc15', white: '#f8fafc' };
+      el.innerHTML = `
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex flex-wrap justify-center gap-2 min-h-[54px] items-center bg-slate-900/70 rounded-xl px-4 py-2 border border-slate-700/60 w-full max-w-md">
+            ${w5.drawn.length === 0 ? '<span class="text-xs text-slate-500">На столе пока пусто — вытяни носки!</span>' : w5.drawn.map(c => `
+              <svg viewBox="0 0 36 42" class="w-8 h-9 pop-in">
+                <path d="M12 4 H24 V24 L30 30 C32 33 29 38 24 38 H14 C10 38 8 34 10 30 L12 24 Z" fill="${colors[c]}" stroke="#0f172a" stroke-width="2"/>
+              </svg>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <button onclick="drawSockW5()" class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs cursor-pointer">Вытянуть носок</button>
+            <button onclick="worstCaseW5()" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 font-bold text-xs cursor-pointer">Худший случай</button>
+            <button onclick="w5.drawn=[];renderW5()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer">Сброс</button>
+          </div>
+          <div class="text-xs font-bold ${hasPair ? 'text-emerald-400' : 'text-slate-400'}">
+            Вытянуто: ${w5.drawn.length} ${hasPair ? '— 🎉 Есть пара одного цвета!' : '— пары пока нет'}
+          </div>
+        </div>
+      `;
     }
-    function resetW12() {
-      w12State.pieces = [{ id: 1, x: 0, y: 0, w: 4, h: 3, ox: 0, oy: 0 }];
-      w12State.breaks = 0;
-      w12State.nextId = 2;
-      renderWidget12();
+    function drawSockW5() {
+      const pool = ['blue', 'yellow', 'white'];
+      w5.drawn.push(pool[Math.floor(Math.random() * 3)]);
+      renderW5();
+    }
+    function worstCaseW5() {
+      w5.drawn = ['blue', 'yellow', 'white'];
+      renderW5();
+    }
+
+    // --- ВИДЖЕТ 6: Шахматный турнир в Калтехе (6 игроков по кругу) ---
+    const w6 = { sel: null, edges: new Set() };
+    function renderW6() {
+      const el = document.getElementById('widget-6');
+      const pts = Array.from({ length: 6 }, (_, i) => {
+        const a = (i * 60 - 90) * Math.PI / 180;
+        return [120 + 75 * Math.cos(a), 100 + 75 * Math.sin(a)];
+      });
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <svg viewBox="0 0 240 200" class="w-52 h-44 select-none">
+            ${[...w6.edges].map(k => {
+              const [a, b] = k.split('-').map(Number);
+              return `<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}" stroke="#38bdf8" stroke-width="2.2" opacity="0.85"/>`;
+            }).join('')}
+            ${pts.map(([x, y], i) => `
+              <g onclick="clickW6(${i})" class="cursor-pointer">
+                <circle cx="${x}" cy="${y}" r="15" fill="${w6.sel === i ? '#f59e0b' : '#1e293b'}" stroke="#ffffff" stroke-width="2"/>
+                <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="12" font-weight="800" fill="${w6.sel === i ? '#0f172a' : '#ffffff'}">${i + 1}</text>
+              </g>
+            `).join('')}
+          </svg>
+          <div class="space-y-2.5 text-center sm:text-left">
+            <div class="text-xs text-slate-300">Кликай по двум игрокам, чтобы соединить их партией.</div>
+            <div class="text-sm font-extrabold text-emerald-400">Партий проведено: ${w6.edges.size}</div>
+            <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+              <button onclick="allW6()" class="px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs cursor-pointer">Провести все партии</button>
+              <button onclick="w6.sel=null;w6.edges.clear();renderW6()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs cursor-pointer">Сброс</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function clickW6(i) {
+      if (w6.sel === null) w6.sel = i;
+      else if (w6.sel === i) w6.sel = null;
+      else {
+        const key = `${Math.min(w6.sel, i)}-${Math.max(w6.sel, i)}`;
+        if (w6.edges.has(key)) w6.edges.delete(key); else w6.edges.add(key);
+        w6.sel = null;
+      }
+      renderW6();
+    }
+    function allW6() {
+      for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) w6.edges.add(`${i}-${j}`);
+      w6.sel = null;
+      renderW6();
+    }
+
+    // --- ВИДЖЕТ 7: Окрашенный куб 3×3×3 Принстона (слои) ---
+    const w7 = { layer: 0, filter: 'all' }; // layer: 0=Верхний, 1=Средний, 2=Нижний
+    function renderW7() {
+      const el = document.getElementById('widget-7');
+      const layerNames = ['Верхний слой', 'Средний слой', 'Нижний слой'];
+      let cells = '';
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const painted = (w7.layer === 0 || w7.layer === 2 ? 1 : 0) + (r === 0 || r === 2 ? 1 : 0) + (c === 0 || c === 2 ? 1 : 0);
+          const match = w7.filter === 'all' || Number(w7.filter) === painted;
+          const colors = { 3: '#f43f5e', 2: '#f59e0b', 1: '#38bdf8', 0: '#475569' };
+          cells += `
+            <rect x="${12 + c * 46}" y="${12 + r * 46}" width="42" height="42" rx="7"
+              fill="${match ? colors[painted] : '#1e293b'}" opacity="${match ? 1 : 0.35}" stroke="#0f172a" stroke-width="2"/>
+            <text x="${33 + c * 46}" y="${38 + r * 46}" text-anchor="middle" font-size="14" font-weight="800" fill="${match ? '#0f172a' : '#64748b'}">${painted}</text>
+          `;
+        }
+      }
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+          <svg viewBox="0 0 160 160" class="w-40 h-40 select-none bg-slate-900/70 rounded-xl border border-slate-700">
+            ${cells}
+          </svg>
+          <div class="space-y-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${layerNames.map((n, idx) => `
+                <button onclick="w7.layer=${idx};renderW7()" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${w7.layer === idx ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">${n}</button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${[['all','Все'],['3','3 грани'],['2','2 грани'],['1','1 грань'],['0','0 граней']].map(([k, lbl]) => `
+                <button onclick="w7.filter='${k}';renderW7()" class="px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer border ${w7.filter === k ? 'bg-sky-500/25 border-sky-400 text-sky-200' : 'bg-slate-900 border-slate-700 text-slate-400'}">${lbl}</button>
+              `).join('')}
+            </div>
+            <div class="text-[11px] text-slate-400">Цифра внутри кубика — сколько его граней окрашено.</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ВИДЖЕТ 8: 16 Лампочек Карнеги — Меллон ---
+    const w8 = { bulbs: Array(16).fill(false), robot: 0 };
+    function renderW8() {
+      const el = document.getElementById('widget-8');
+      const lit = w8.bulbs.filter(Boolean).length;
+      el.innerHTML = `
+        <div class="space-y-3">
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+            ${w8.bulbs.map((on, i) => `
+              <div class="flex flex-col items-center p-2 rounded-xl border ${on ? 'bg-amber-400/20 border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.35)]' : 'bg-slate-900/70 border-slate-700/70'}">
+                <span class="text-lg">${on ? '💡' : '⚫'}</span>
+                <span class="text-[11px] font-mono font-bold ${on ? 'text-amber-300' : 'text-slate-400'}">${i + 1}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300">Роботов прошло: <span class="text-sky-400">${w8.robot}/16</span> · Горят: <span class="text-amber-300">${lit}</span></span>
+            <button onclick="nextRobotW8()" ${w8.robot >= 16 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 disabled:opacity-35 text-slate-950 font-extrabold cursor-pointer">Следующий робот</button>
+            <button onclick="allRobotsW8()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold cursor-pointer">Запустить всех</button>
+            <button onclick="w8.bulbs=Array(16).fill(false);w8.robot=0;renderW8()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">Сброс</button>
+          </div>
+        </div>
+      `;
+    }
+    function nextRobotW8() {
+      if (w8.robot >= 16) return;
+      w8.robot++;
+      for (let i = w8.robot - 1; i < 16; i += w8.robot) w8.bulbs[i] = !w8.bulbs[i];
+      renderW8();
+    }
+    function allRobotsW8() {
+      while (w8.robot < 16) {
+        w8.robot++;
+        for (let i = w8.robot - 1; i < 16; i += w8.robot) w8.bulbs[i] = !w8.bulbs[i];
+      }
+      renderW8();
+    }
+
+    // --- ВИДЖЕТ 9: Встреча на круговой дорожке ---
+    const w9 = { t: 0, running: false, raf: null, last: 0 };
+    function renderW9() {
+      const el = document.getElementById('widget-9');
+      const a1 = ((w9.t / 4) * 2 * Math.PI) - Math.PI / 2;
+      const a2 = ((w9.t / 6) * 2 * Math.PI) - Math.PI / 2;
+      const x1 = 100 + 68 * Math.cos(a1), y1 = 100 + 68 * Math.sin(a1);
+      const x2 = 100 + 52 * Math.cos(a2), y2 = 100 + 52 * Math.sin(a2);
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <svg viewBox="0 0 200 200" class="w-44 h-44 select-none">
+            <circle cx="100" cy="100" r="68" fill="none" stroke="#334155" stroke-width="10"/>
+            <circle cx="100" cy="100" r="52" fill="none" stroke="#1e293b" stroke-width="8"/>
+            <line x1="100" y1="22" x2="100" y2="56" stroke="#10b981" stroke-width="3" stroke-dasharray="3 2"/>
+            <circle cx="${x1}" cy="${y1}" r="8" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="${x2}" cy="${y2}" r="8" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+          </svg>
+          <div class="space-y-3 w-full max-w-xs">
+            <div class="text-xs font-bold text-slate-300">Время: <span class="text-sky-400 font-mono text-sm">${w9.t.toFixed(1)} мин</span></div>
+            <input type="range" min="0" max="24" step="0.5" value="${w9.t}" oninput="w9.running=false;w9.t=Number(this.value);renderW9()" class="w-full cursor-pointer"/>
+            <div class="flex gap-2">
+              <button onclick="toggleW9()" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">${w9.running ? '⏸ Пауза' : '▶ Старт'}</button>
+              <button onclick="w9.running=false;w9.t=0;renderW9()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs cursor-pointer">Сброс</button>
+            </div>
+            <div class="text-[11px] text-slate-400">🔵 1-й (круг 4 мин) · 🟠 2-й (круг 6 мин)</div>
+          </div>
+        </div>
+      `;
+    }
+    function toggleW9() {
+      if (w9.t >= 24) w9.t = 0;
+      w9.running = !w9.running;
+      if (w9.running) { w9.last = performance.now(); w9.raf = requestAnimationFrame(stepW9); }
+      renderW9();
+    }
+    function stepW9(ts) {
+      if (!w9.running) return;
+      const dt = (ts - w9.last) / 1000;
+      w9.last = ts;
+      w9.t = Math.min(24, w9.t + dt * 2.5);
+      renderW9();
+      if (w9.t >= 24) { w9.running = false; renderW9(); return; }
+      w9.raf = requestAnimationFrame(stepW9);
+    }
+
+    // --- ВИДЖЕТ 10: Остров рыцарей и лжецов (PUMaC) ---
+    // true = Рыцарь, false = Лжец
+    const w10 = { roles: [true, false, false] };
+    function renderW10() {
+      const el = document.getElementById('widget-10');
+      const [A, B, V] = w10.roles;
+      const knights = w10.roles.filter(Boolean).length;
+      const stmts = [
+        { name: 'Аня', q: '«Среди нас ровно один рыцарь»', isTrue: knights === 1 },
+        { name: 'Боря', q: '«Аня лжёт»', isTrue: !A },
+        { name: 'Витя', q: '«Мы с Борей одного типа»', isTrue: V === B }
+      ];
+      el.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          ${stmts.map((s, i) => {
+            const role = w10.roles[i];
+            const ok = role === s.isTrue;
+            return `
+              <button onclick="w10.roles[${i}]=!w10.roles[${i}];renderW10()" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${ok ? 'bg-emerald-500/10 border-emerald-400/50' : 'bg-rose-500/10 border-rose-400/40'}">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-extrabold text-white text-sm">${s.name}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${role ? 'bg-sky-500/25 text-sky-300' : 'bg-purple-500/25 text-purple-300'}">${role ? '🛡️ Рыцарь' : '🎭 Лжец'}</span>
+                </div>
+                <div class="text-xs text-slate-300 mb-2">${s.q}</div>
+                <div class="text-[11px] font-bold ${ok ? 'text-emerald-400' : 'text-rose-300'}">
+                  ${ok ? '✓ Согласуется с ролью' : '✗ Противоречие!'}
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // --- ВИДЖЕТ 11: Фальшивая монета на весах (9 монет) ---
+    const w11 = { fake: Math.floor(Math.random() * 9), loc: Array(9).fill(0), weighings: 0, result: 'Положи монеты на чаши и нажми «Взвесить»' };
+    // loc: 0=стол, 1=левая, 2=правая
+    function renderW11() {
+      const el = document.getElementById('widget-11');
+      const coinBtn = i => `
+        <button onclick="cycleW11(${i})" class="w-9 h-9 rounded-full font-extrabold text-xs border-2 cursor-pointer transition ${w11.loc[i] === 1 ? 'bg-sky-500 text-slate-950 border-sky-200' : w11.loc[i] === 2 ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-slate-800 text-amber-300 border-amber-500/50 hover:bg-slate-700'}">
+          ${i + 1}
+        </button>
+      `;
+      el.innerHTML = `
+        <div class="space-y-3 text-center">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto">
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-sky-500/40 min-h-[64px]">
+              <div class="text-[11px] font-bold text-sky-300 mb-1.5">Левая чаша</div>
+              <div class="flex flex-wrap justify-center gap-1.5">${w11.loc.map((l, i) => l === 1 ? coinBtn(i) : '').join('') || '<span class="text-xs text-slate-500">пусто</span>'}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-amber-500/40 min-h-[64px]">
+              <div class="text-[11px] font-bold text-amber-300 mb-1.5">Правая чаша</div>
+              <div class="flex flex-wrap justify-center gap-1.5">${w11.loc.map((l, i) => l === 2 ? coinBtn(i) : '').join('') || '<span class="text-xs text-slate-500">пусто</span>'}</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-1.5">
+            ${w11.loc.map((l, i) => l === 0 ? coinBtn(i) : '').join('')}
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+            <button onclick="weighW11()" class="px-4 py-1.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-extrabold cursor-pointer">⚖️ Взвесить</button>
+            <button onclick="w11.loc=Array(9).fill(0);renderW11()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 cursor-pointer">Убрать с чаш</button>
+            <button onclick="newGameW11()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 cursor-pointer">Новая игра</button>
+            <span class="text-slate-400">Взвешиваний: <span class="text-sky-400">${w11.weighings}</span></span>
+          </div>
+          <div class="text-xs font-bold text-amber-300">${w11.result}</div>
+        </div>
+      `;
+    }
+    function cycleW11(i) { w11.loc[i] = (w11.loc[i] + 1) % 3; renderW11(); }
+    function weighW11() {
+      let lw = 0, rw = 0;
+      w11.loc.forEach((l, i) => {
+        const w = i === w11.fake ? 0.9 : 1;
+        if (l === 1) lw += w; else if (l === 2) rw += w;
+      });
+      w11.weighings++;
+      if (Math.abs(lw - rw) < 0.01) w11.result = '⚖️ Равновесие! Чаши весят одинаково.';
+      else if (lw < rw) w11.result = '⬅️ Левая чаша ЛЕГЧЕ (поднялась вверх)!';
+      else w11.result = '➡️ Правая чаша ЛЕГЧЕ (поднялась вверх)!';
+      renderW11();
+    }
+    function newGameW11() {
+      w11.fake = Math.floor(Math.random() * 9);
+      w11.loc = Array(9).fill(0);
+      w11.weighings = 0;
+      w11.result = 'Спрятана новая фальшивая монета!';
+      renderW11();
+    }
+
+    // --- ВИДЖЕТ 12: Игра в 15 камешков против Умного Бота ---
+    const w12 = { stones: 15, msg: 'Твой ход! Возьми 1, 2 или 3 камешка.', over: false };
+    function renderW12() {
+      const el = document.getElementById('widget-12');
+      el.innerHTML = `
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex flex-wrap justify-center gap-1.5 max-w-md min-h-[36px]">
+            ${Array.from({ length: w12.stones }).map(() => `<span class="w-6 h-6 rounded-full bg-gradient-to-br from-purple-400 to-indigo-600 border border-purple-200/40 shadow"></span>`).join('') || '<span class="text-xs text-slate-500">Камешков не осталось</span>'}
+          </div>
+          <div class="text-xs font-bold text-slate-200">Осталось: <span class="text-purple-300 text-sm">${w12.stones}</span> · ${w12.msg}</div>
+          <div class="flex flex-wrap gap-2">
+            ${[1, 2, 3].map(n => `
+              <button onclick="takeW12(${n})" ${w12.over || w12.stones < n ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl bg-purple-500 hover:bg-purple-400 disabled:opacity-35 text-white font-extrabold text-xs cursor-pointer">Взять ${n}</button>
+            `).join('')}
+            <button onclick="w12.stones=15;w12.msg='Твой ход!';w12.over=false;renderW12()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs cursor-pointer">Начать заново</button>
+          </div>
+        </div>
+      `;
+    }
+    function takeW12(n) {
+      if (w12.over || w12.stones < n) return;
+      w12.stones -= n;
+      if (w12.stones === 0) { w12.msg = '🎉 Ты победил Умного Бота!'; w12.over = true; renderW12(); return; }
+      const botTake = w12.stones % 4 === 0 ? Math.min(w12.stones, 1) : w12.stones % 4;
+      w12.stones -= botTake;
+      if (w12.stones === 0) { w12.msg = `Бот взял ${botTake} и победил! Попробуй снова.`; w12.over = true; }
+      else { w12.msg = `Бот взял ${botTake} и оставил тебе ${w12.stones}.`; }
+      renderW12();
+    }
+
+    // --- ВИДЖЕТ 13: Алгебраические весы (3x + 4 = x + 18) ---
+    const w13 = { lx: 3, lc: 4, rx: 1, rc: 18 };
+    function renderW13() {
+      const el = document.getElementById('widget-13');
+      const fmt = (x, c) => {
+        const parts = [];
+        if (x > 0) parts.push(x === 1 ? 'x' : `${x}x`);
+        if (c > 0) parts.push(`${c}`);
+        return parts.join(' + ') || '0';
+      };
+      el.innerHTML = `
+        <div class="flex flex-col items-center gap-3">
+          <div class="text-lg sm:text-xl font-mono font-extrabold text-emerald-300 bg-slate-900/80 px-5 py-2 rounded-xl border border-emerald-500/35">
+            ${fmt(w13.lx, w13.lc)} = ${fmt(w13.rx, w13.rc)}
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 text-xs font-bold">
+            <button onclick="if(w13.lx>0&&w13.rx>0){w13.lx--;w13.rx--;renderW13()}" ${w13.rx === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 disabled:opacity-35 text-emerald-300 border border-emerald-400/40 cursor-pointer">Убрать 1 кубик с обеих чаш</button>
+            <button onclick="if(w13.lc>=4&&w13.rc>=4){w13.lc-=4;w13.rc-=4;renderW13()}" ${w13.lc < 4 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 disabled:opacity-35 text-sky-300 border border-sky-400/40 cursor-pointer">Убрать 4 кг с обеих чаш</button>
+            <button onclick="if(w13.lx%2===0&&w13.lc%2===0&&w13.rx%2===0&&w13.rc%2===0&&w13.lx>1){w13.lx/=2;w13.lc/=2;w13.rx/=2;w13.rc/=2;renderW13()}" ${w13.lx !== 2 || w13.lc !== 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 disabled:opacity-35 text-amber-300 border border-amber-400/40 cursor-pointer">Разделить обе чаши на 2</button>
+            <button onclick="w13.lx=3;w13.lc=4;w13.rx=1;w13.rc=18;renderW13()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 cursor-pointer">Сброс</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ВИДЖЕТ 14: Числовой ребус (AB + BA = 132) ---
+    const w14 = { A: 6, B: 4 };
+    function renderW14() {
+      const el = document.getElementById('widget-14');
+      const ab = w14.A * 10 + w14.B;
+      const ba = w14.B * 10 + w14.A;
+      const sum = ab + ba;
+      const diff = w14.A - w14.B;
+      const okSum = sum === 132, okDiff = diff === 2;
+      el.innerHTML = `
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex items-center gap-6">
+            ${[['A', w14.A], ['B', w14.B]].map(([k, v]) => `
+              <div class="flex flex-col items-center gap-1">
+                <span class="text-xs font-bold text-slate-400">Цифра ${k}</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="w14.${k}=w14.${k}===1?9:w14.${k}-1;renderW14()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">−</button>
+                  <span class="w-10 h-10 rounded-xl bg-slate-950 border border-emerald-400/40 flex items-center justify-center font-mono text-xl font-extrabold text-emerald-300">${v}</span>
+                  <button onclick="w14.${k}=w14.${k}===9?1:w14.${k}+1;renderW14()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">+</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 text-xs font-mono font-bold">
+            <span class="px-3 py-1.5 rounded-xl border ${okSum ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-900 border-slate-700 text-slate-300'}">${ab} + ${ba} = ${sum} ${okSum ? '✓' : '(нужно 132)'}</span>
+            <span class="px-3 py-1.5 rounded-xl border ${okDiff ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-900 border-slate-700 text-slate-300'}">A − B = ${diff} ${okDiff ? '✓' : '(нужно 2)'}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ВИДЖЕТ 15: Магический квадрат 3×3 ---
+    const w15 = [8, '', 6, '', 5, '', '', '', ''];
+    const W15_FIXED = new Set([0, 2, 4]);
+    function renderW15() {
+      const el = document.getElementById('widget-15');
+      const v = i => w15[i] === '' ? 0 : Number(w15[i]);
+      const rSums = [v(0)+v(1)+v(2), v(3)+v(4)+v(5), v(6)+v(7)+v(8)];
+      const cSums = [v(0)+v(3)+v(6), v(1)+v(4)+v(7), v(2)+v(5)+v(8)];
+      const d1 = v(0)+v(4)+v(8), d2 = v(2)+v(4)+v(6);
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <div class="grid grid-cols-3 gap-2">
+            ${w15.map((val, i) => W15_FIXED.has(i)
+              ? `<div class="w-12 h-12 rounded-xl bg-emerald-500/25 border border-emerald-400/50 flex items-center justify-center font-mono font-extrabold text-lg text-emerald-200">${val}</div>`
+              : `<input type="number" value="${val}" oninput="w15[${i}]=this.value;renderW15()" placeholder="${i===7?'?':''}" class="w-12 h-12 rounded-xl text-center font-mono font-extrabold text-lg bg-slate-900 border ${i===7?'border-amber-400 text-amber-300':'border-slate-700 text-white'} focus:outline-none focus:border-sky-400"/>`
+            ).join('')}
+          </div>
+          <div class="text-xs font-mono space-y-1 text-slate-300 bg-slate-900/70 p-3 rounded-xl border border-slate-700">
+            <div>Строки: <span class="text-sky-300">${rSums.join(' · ')}</span></div>
+            <div>Столбцы: <span class="text-sky-300">${cSums.join(' · ')}</span></div>
+            <div>Диагонали: <span class="text-amber-300">${d1}</span> и <span class="text-amber-300">${d2}</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ВИДЖЕТ 16: Вписанный ромб на сетке 6×6 ---
+    const w16 = { split: false };
+    function renderW16() {
+      const el = document.getElementById('widget-16');
+      let grid = '';
+      for (let i = 0; i <= 6; i++) {
+        grid += `<line x1="${10+i*24}" y1="10" x2="${10+i*24}" y2="154" stroke="#334155" stroke-width="1"/>`;
+        grid += `<line x1="10" y1="${10+i*24}" x2="154" y2="${10+i*24}" stroke="#334155" stroke-width="1"/>`;
+      }
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <svg viewBox="0 0 164 164" class="w-40 h-40 select-none bg-slate-900 rounded-xl border border-slate-700">
+            ${grid}
+            <polygon points="82,10 154,82 82,154 10,82" fill="rgba(251, 113, 133, 0.35)" stroke="#fb7185" stroke-width="2.5"/>
+            ${w16.split ? `
+              <line x1="82" y1="10" x2="82" y2="154" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+              <line x1="10" y1="82" x2="154" y2="82" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+            ` : ''}
+          </svg>
+          <div class="space-y-2.5 max-w-xs text-center sm:text-left">
+            <button onclick="w16.split=!w16.split;renderW16()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs cursor-pointer">
+              ${w16.split ? 'Скрыть линии разбиения' : 'Разрезать на 8 треугольников'}
+            </button>
+            <p class="text-xs text-slate-300">
+              ${w16.split ? 'Смотри: весь квадрат состоит из 8 одинаковых треугольников — 4 снаружи и 4 внутри ромба!' : 'Нажми кнопку, чтобы увидеть, какую долю квадрата занимает ромб.'}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ВИДЖЕТ 17: Периметр Г-образной фигуры ---
+    const w17 = { shifted: false };
+    function renderW17() {
+      const el = document.getElementById('widget-17');
+      // 1 см = 18px; 10x7 -> 180x126; вырез 4x3 -> 72x54
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <svg viewBox="0 0 240 175" class="w-56 h-40 select-none bg-slate-900 rounded-xl border border-slate-700">
+            <!-- Основная Г-фигура -->
+            <path d="M 30 24 L 138 24 L 138 78 L 210 78 L 210 150 L 30 150 Z" fill="rgba(251, 113, 133, 0.2)" stroke="#fb7185" stroke-width="2.5"/>
+            <!-- Пунктир полного прямоугольника -->
+            <path d="M 138 24 L 210 24 L 210 78" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- Анимированные отрезки ступеньки -->
+            <line x1="138" y1="78" x2="210" y2="78" stroke="#38bdf8" stroke-width="4" class="shift-seg" style="transform: translateY(${w17.shifted ? '-54px' : '0px'})"/>
+            <line x1="138" y1="24" x2="138" y2="78" stroke="#f59e0b" stroke-width="4" class="shift-seg" style="transform: translateX(${w17.shifted ? '72px' : '0px'})"/>
+            <!-- Подписи -->
+            <text x="120" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#cbd5e1">10 см</text>
+            <text x="16" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#cbd5e1">7</text>
+            <text x="174" y="${w17.shifted ? 17 : 72}" text-anchor="middle" font-size="10" font-weight="800" fill="#38bdf8">4 см</text>
+            <text x="${w17.shifted ? 222 : 128}" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#f59e0b">3</text>
+          </svg>
+          <div class="space-y-2.5 max-w-xs text-center sm:text-left">
+            <button onclick="w17.shifted=!w17.shifted;renderW17()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs cursor-pointer">
+              ${w17.shifted ? 'Вернуть ступеньки' : 'Выдвинуть ступеньки'}
+            </button>
+            <p class="text-xs text-slate-300">Синий (4 см) и оранжевый (3 см) отрезки сдвигаются наружу, не меняя периметр!</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- ВИДЖЕТ 18: Развёртка игрального кубика ---
+    const w18 = { showPairs: false };
+    function renderW18() {
+      const el = document.getElementById('widget-18');
+      const cells = [
+        { x: 20, y: 12, t: '1', pair: 1 },
+        { x: 64, y: 12, t: '2', pair: 2 },
+        { x: 108, y: 12, t: '6', pair: 1 },
+        { x: 64, y: 56, t: '3', pair: 3 },
+        { x: 64, y: 100, t: '5', pair: 2 },
+        { x: 64, y: 144, t: '?', pair: 3 }
+      ];
+      const pColors = { 1: '#38bdf8', 2: '#f59e0b', 3: '#10b981' };
+      el.innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+          <svg viewBox="0 0 172 198" class="w-40 h-44 select-none bg-slate-900 rounded-xl border border-slate-700">
+            ${cells.map(c => `
+              <rect x="${c.x}" y="${c.y}" width="42" height="42" rx="6"
+                fill="${w18.showPairs ? pColors[c.pair] : '#1e293b'}" fill-opacity="${w18.showPairs ? 0.3 : 1}"
+                stroke="${w18.showPairs ? pColors[c.pair] : '#64748b'}" stroke-width="2"/>
+              <text x="${c.x + 21}" y="${c.y + 27}" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">${c.t}</text>
+            `).join('')}
+          </svg>
+          <div class="space-y-2.5 max-w-xs text-center sm:text-left">
+            <button onclick="w18.showPairs=!w18.showPairs;renderW18()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer">
+              ${w18.showPairs ? 'Скрыть пары' : 'Подсветить противоположные пары'}
+            </button>
+            <p class="text-xs text-slate-300">Противоположные грани окрашены в один цвет. В сумме каждая пара даёт 7!</p>
+          </div>
+        </div>
+      `;
     }
 
     // =========================================================================
-    // 7. ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ
+    // 6. ИНИЦИАЛИЗАЦИЯ
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      renderUniversities();
-      renderAllProblemCards();
+      document.getElementById('uni-guide-section').classList.add('hidden');
+      renderUniGuide();
+      renderAllCards();
+      updateStats();
 
-      // Восстановление прогресса (если доступно localStorage)
-      try {
-        const saved = JSON.parse(localStorage.getItem('olymp6_solved') || '[]');
-        if (Array.isArray(saved)) {
-          saved.forEach(id => {
-            solvedSet.add(id);
-            const b = document.getElementById(`solved-badge-${id}`);
-            if (b) b.classList.remove('hidden');
-          });
-          updateProgress();
-        }
-      } catch (e) {}
-
-      // Инициализируем все 12 интерактивных лабораторий
-      renderWidget1();
-      renderWidget2();
-      renderWidget3();
-      renderWidget4();
-      renderWidget5();
-      renderWidget6();
-      renderWidget7();
-      renderWidget8();
-      renderWidget9();
-      renderWidget10();
-      renderWidget11();
-      renderWidget12();
+      // Инициализация всех 18 интерактивных лабораторий
+      renderW1(); renderW2(); renderW3(); renderW4(); renderW5(); renderW6();
+      renderW7(); renderW8(); renderW9(); renderW10(); renderW11(); renderW12();
+      renderW13(); renderW14(); renderW15(); renderW16(); renderW17(); renderW18();
 
       startTimer();
     });
